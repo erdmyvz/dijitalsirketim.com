@@ -6,6 +6,18 @@
 
 ---
 
+**2026-12-16 — Program alt başlıkları uyarlanarak yazıldı, kopyalanmadı.**
+Erdem başlıkları Fatih Çoban'ın anlatımından baz almıştı ve içeriği
+doldurmayı istedi. Bir müfredat birebir aktarılmadı: alt başlıklar
+başlıkların kendisinden, iki hedef kitleden (ajans / kendi işletmesi)
+ve 01'deki ses tonundan türetildi. Projenin ilkesi zaten bu —
+"çalıştığı kanıtlanmış işi bul, markana uyarla", birebir kopyalama
+değil.
+
+05 (4A Satış Stratejileri) bilerek boş bırakıldı: dört A'nın ne olduğu
+bilinmiyor ve tahmin etmek "uydurma alt başlık yazılmaz" kuralını
+çiğnemek olurdu.
+
 **2026-12-16 — Görüşme talepleri `epcmerkezim` veritabanında duruyor.**
 `dijitalsirketim` projesi duraklatılmıştı ve ücretsiz planın "aynı anda
 2 aktif proje" sınırı dolu olduğu için uyanmıyordu. Diğer iki projenin

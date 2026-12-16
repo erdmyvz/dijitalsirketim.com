@@ -146,10 +146,18 @@ export type ProgramBasligi = {
 };
 
 /**
- * Altı başlığın yalnızca birincisinin içeriği yazıldı (Erdem'in ham
- * metni, bkz. icerik/ham/01-kafa-yapisi-insasi.md). Kalan beşinin alt
- * başlıkları Erdem'den gelecek — o güne kadar BİLEREK boş duruyorlar.
- * Uydurma alt başlık yazılmaz.
+ * 01'in alt başlıkları Erdem'in kendi ham metninden çıkarıldı
+ * (bkz. icerik/ham/01-kafa-yapisi-insasi.md).
+ *
+ * 02, 03, 04 ve 06'nınkiler 16 Aralık 2026'da Erdem'in talimatıyla
+ * taslak olarak yazıldı ve onayından geçti. Kaynak bir müfredatın
+ * kopyası değil: başlıkların kendisinden, iki hedef kitleden ve
+ * 01'deki ses tonundan türetildi — projenin ilkesi birebir kopyalamak
+ * değil, çalıştığı görülene benzerini üretmek.
+ *
+ * 05 (4A Satış Stratejileri) BİLEREK boş: dört A'nın ne olduğu
+ * Erdem'den gelecek. Tahminle doldurulmaz. İçeriği olmayan başlık
+ * sitede "hazırlanıyor" diyor.
  */
 export const PROGRAM: ProgramBasligi[] = [
   {
@@ -165,14 +173,61 @@ export const PROGRAM: ProgramBasligi[] = [
       "Karakter ve irade · umutsuzluk vadisi",
     ],
   },
-  { no: "02", baslik: "Konumlandırma ve Kişisel Marka", altBasliklar: [] },
-  { no: "03", baslik: "En Doğru Sektör Seçimi", altBasliklar: [] },
-  { no: "04", baslik: "Karşı Konulamaz Teklif Oluşturma", altBasliklar: [] },
+  {
+    no: "02",
+    baslik: "Konumlandırma ve Kişisel Marka",
+    altBasliklar: [
+      "Kime, ne için göründüğünü tek cümlede yazmak",
+      "Daralmanın matematiği: herkese satan kimseye satamaz",
+      "Konumlandırma ile logo arasındaki fark",
+      "Kişisel marka bir dağıtım kanalıdır",
+      "İddia değil kanıt: ne gösterebilirsin?",
+      "Rakip haritası: aynı şeyi kaç kişi söylüyor?",
+      "Tek cümlelik konum ifadesi ve sınanması",
+      "Tutarlılık: profil, teklif ve içerik aynı şeyi söylüyor mu?",
+    ],
+  },
+  {
+    no: "03",
+    baslik: "En Doğru Sektör Seçimi",
+    altBasliklar: [
+      "Sektör seçimi bir tercih değil, eleme işidir",
+      "Bütçesi ve tekrar eden ihtiyacı olan sektörler",
+      "Müşteri başına değer ve ödeme alışkanlığı",
+      "Ulaşılabilirlik: karar vericiye nereden ulaşırsın?",
+      "Kanıt bulunabilirliği: o sektörde çalıştığı görülmüş iş var mı?",
+      "Rekabet yoğunluğu ile fiyat baskısı ilişkisi",
+      "Kendi geçmişinin kısayolu: bildiğin sektör",
+      "Üç sektörü puanlayıp birini seçmek",
+    ],
+  },
+  {
+    no: "04",
+    baslik: "Karşı Konulamaz Teklif Oluşturma",
+    altBasliklar: [
+      "Teklif, ürünün kendisi değildir",
+      "Sonucu tarif etmek: müşterinin eline ne geçiyor?",
+      "Risk kimde? Riski üstlenmenin fiyatı",
+      "Ne kadar sürede, hangi adımlarla",
+      "Fiyatı değil, karşılaştırmayı yönetmek",
+      "“Neden şimdi” sorusunun dürüst cevabı",
+      "Teklifi tek sayfaya sığdırmak",
+      "Hayır cevaplarının sebebini toplamak",
+    ],
+  },
   { no: "05", baslik: "4A Satış Stratejileri", altBasliklar: [] },
   {
     no: "06",
     baslik: "Uygulamalı Dijital Pazarlama ve Sözleşme",
-    altBasliklar: [],
+    altBasliklar: [
+      "Kanal seçimi: senin olduğun yer değil, müşterinin olduğu yer",
+      "İlk kampanya: hedefleme, bütçe, kreatif",
+      "Hangi sayıya bakılır — lead maliyeti ve geri dönüş",
+      "Test etmek: neyi, kaç versiyon, ne kadar süre",
+      "Sözleşme: kapsam, süre ve çıkış şartı",
+      "Ücretlendirme: sabit, performans, karma",
+      "Raporlama ritmi ve beklenti yönetimi",
+    ],
   },
 ];
 

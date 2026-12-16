@@ -65,12 +65,12 @@ doğrudan ödeme alınmaz. Tek çağrı görüşme formu.
   anahtarlar, Erdem'in kararıyla sistemler oturduktan sonra topluca
   yenilenecek.
 
-### 2. Kalan beş başlığın alt içerikleri
+### 2. 05 · 4A Satış Stratejileri — tek eksik başlık
 
-6 başlıktan yalnızca **Kafa Yapısı ve Düşünce Sistemi** yazıldı
-(`icerik/ham/01-kafa-yapisi-insasi.md`). Diğer beşi Erdem'den gelecek;
-geldiğinde `src/data/icerik.ts` içindeki `PROGRAM` dizisine eklenecek.
-İçeriği olmayan başlık sitede "hazırlanıyor" diyor.
+Altı başlıktan beşinin alt başlıkları hazır. 05 bilerek boş: **dört
+A'nın ne olduğu Erdem'den gelecek.** Tahminle doldurulmaz. Geldiğinde
+`src/data/icerik.ts` içindeki `PROGRAM` dizisine eklenir; sayfadaki
+"N / 6 başlığın içeriği hazır" sayacı kendiliğinden güncellenir.
 
 ### 3. Faz 2 — çalışan arka plan
 
@@ -87,6 +87,18 @@ Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 ---
 
 ## Tamamlananlar
+
+### 2026-12-16 — Veritabanı kuruldu, program başlıkları dolduruldu
+`gorusme_talepleri` tablosu `epcmerkezim` Supabase projesine kuruldu
+(gerekçe KARARLAR.md'de): RLS açık, politika yok, `created_at desc`
+indeksi var, 10 sütun. Doğrulandı.
+
+Program başlıklarından 02 (Konumlandırma ve Kişisel Marka), 03 (En
+Doğru Sektör Seçimi), 04 (Karşı Konulamaz Teklif Oluşturma) ve 06
+(Uygulamalı Dijital Pazarlama ve Sözleşme) Erdem'in talimatıyla
+taslak olarak yazıldı, onayından geçti ve siteye girdi — her biri
+7–8 alt başlık. Sayfadaki sayaç otomatik olarak 5 / 6'ya çıktı.
+Mobilde (375 px) yatay taşma yok.
 
 ### 2026-11-21 — Yayın doğrulaması ve WhatsApp yedeğinin onarımı
 Yeni site canlıya çıktı ve uçtan uca denendi: `/`, `/kvkk`, `/gizlilik`,
