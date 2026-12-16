@@ -49,22 +49,21 @@ doğrudan ödeme alınmaz. Tek çağrı görüşme formu.
 
 ### 1. Erdem'in yapması gerekenler (kod değil)
 
-Bunlar yapılmadan faz 1 tamamlanmış sayılmaz:
-
-- **Yeni Supabase projesi aç.** Eski proje (`ejdhmujiadarywlslpbv`) 20
-  Eylül'den beri duruyor; 90 günlük geri yükleme penceresi **19 Aralık
-  2026** civarı doluyor. İçindeki veri silinecek, yeni proje açılacak.
-  `supabase/schema.sql` tek tabloluk yeni şemayı içeriyor.
-- **Vercel ortam değişkenlerini güncelle.** Yeni proje hazır olana
-  kadar `NEXT_PUBLIC_SUPABASE_URL` ve `SUPABASE_SERVICE_ROLE_KEY`
-  **silinmeli**: eski (ölü) değerler dururken form 500 veriyor,
-  silinince "talebin ulaştı" deyip kaydı sunucu günlüğüne yazıyor.
-  **21 Kasım 2026'da canlıda doğrulandı: değişkenler hâlâ duruyor ve
-  form gerçekten 500 veriyor.** Talep kaybolmuyor (günlüğe düşüyor +
-  ziyaretçi dolu WhatsApp mesajıyla yönleniyor) ama bu geçici çözüm.
-- **Eski Supabase anahtarlarını yenile.** 3 Eylül'de sohbete
-  yapıştırılmıştı (publishable + secret + anon).
-- **`www` alt alan adını Vercel'e ekle.**
+- **Vercel ortam değişkenlerini `epcmerkezim`'e çevir.** Tablo
+  16 Aralık 2026'da o projeye kuruldu (bkz. KARARLAR.md). Supabase →
+  epcmerkezim → Project Settings → API'den Project URL ve service_role
+  anahtarını alıp Vercel'de `NEXT_PUBLIC_SUPABASE_URL` ve
+  `SUPABASE_SERVICE_ROLE_KEY` olarak **Production** ortamına ekle,
+  sonra son dağıtımı Redeploy et. Değişken değişikliği yalnızca yeni
+  dağıtımlara uygulanıyor; `x-ds-surum` başlığı hangi derlemenin
+  yayında olduğunu söyler.
+- **`www` alt alan adını Vercel'e ekle.** Alan adı İsimtescil'den
+  alınmış ama nameserver'lar Vercel'de (`ns1/ns2.vercel-dns.com`), bu
+  yüzden İsimtescil tarafında yapılacak bir şey yok: Vercel → Domains →
+  `www.xn--dijitalirketim-1zc.com.tr`. Yönlendirme kodu hazır.
+- **Anahtar yenileme ertelendi.** 3 Eylül'de sohbete yapıştırılan
+  anahtarlar, Erdem'in kararıyla sistemler oturduktan sonra topluca
+  yenilenecek.
 
 ### 2. Kalan beş başlığın alt içerikleri
 

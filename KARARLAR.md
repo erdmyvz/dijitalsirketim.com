@@ -6,6 +6,23 @@
 
 ---
 
+**2026-12-16 — Görüşme talepleri `epcmerkezim` veritabanında duruyor.**
+`dijitalsirketim` projesi duraklatılmıştı ve ücretsiz planın "aynı anda
+2 aktif proje" sınırı dolu olduğu için uyanmıyordu. Diğer iki projenin
+ikisi de kullanımda, biri kapatılamazdı. Tablo bu yüzden zaten aktif
+olan `epcmerkezim` projesine (eu-central-1) kuruldu.
+
+Bu yalnızca bir çözüm değil, daha iyisi: ücretsiz projeler 7 gün
+hareketsiz kalınca duraklıyor. Yeni bir siteye günlerce talep
+gelmeyebilir, yani `dijitalsirketim` uyandırılsa bile kısa sürede yine
+durup formu bozardı. `epcmerkezim` sürekli kullanımda olduğu için
+duraklamıyor. İki ürünün verisi aynı veritabanında ama ayrı tabloda;
+karışma riski yok.
+
+`dijitalsirketim` projesi duraklatılmış hâlde duruyor, verisi güvende
+ve 26 Ekim 2027'ye kadar geri açılabilir. Eski ürünün tabloları orada;
+silinmedi.
+
 **2026-11-21 — Kaydedilemeyen talep ziyaretçinin elinden çıkmaz.**
 Form bir veritabanı hatası aldığında ziyaretçiye sahte bir "ulaştı"
 denmiyor; hata gösteriliyor ve WhatsApp bağlantısı **doldurduğu alanları
