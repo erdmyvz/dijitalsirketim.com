@@ -462,3 +462,29 @@ gelene kadar "Neden Biz" bölümü metodoloji ve şeffaflık üzerinden anlatıl
 Sistem tipografisi, yay eğrisi (`--ease-apple`) geçişler, cam efektli navbar,
 büyük köşe yarıçapları, `prefers-reduced-motion` desteği. Emoji ikonlar
 yerine tek tip SVG ikon seti.
+
+## 2026-12-20 · Referans sayfası sonuç rakamı olmadan yayınlanır
+
+Yıldız Beauty Home çalışması `/referanslar`'da yayınlandı ama **hiçbir
+sonuç rakamı yazılmadı.** Elde doğrulanmış bir ölçüm yok; "randevular
+arttı" demek, projenin "doğrulanmamış istatistik yazılmaz" kuralını
+çiğnerdi. Sayfa yapılan işi anlatıyor, sonucun sözünü vermiyor.
+`referanslar.ts`'teki `sonuc` alanı bunun için `null` kalabiliyor.
+
+Aynı gerekçeyle `video` alanı da boş: Yıldız Hanım memnuniyet videosu
+çekecek ama henüz çekilmedi, "yakında video" yazmak olmayan bir şeyi
+varmış gibi göstermek olurdu. Alan boşken sayfada hiçbir şey çizilmiyor.
+
+Yol haritasındaki 03. fazın metni de bu yüzden değişti: "Referans ancak
+gerçek sonuçtan sonra yazılır" cümlesi, yayındaki referans sayfasıyla
+çelişir görünüyordu. Yeni hali ayrımı net koyuyor — **yapılan iş şimdi
+yazılır, sonuç rakamı ölçümden sonra.**
+
+## 2026-12-20 · Şema masaüstünde SVG, mobilde dikey kartlar
+
+Kanal haritası 1160 birimlik bir çizim. 375 px'e sıkıştırmak okunmaz
+hale getirirdi, o yüzden dar ekranda **küçültülmüyor, gizleniyor** ve
+aynı içerik dikey kartlar olarak veriliyor. İki düzen de
+`referanslar.ts`'teki aynı veriyi okuyor; metin iki yere ayrı ayrı
+yazılmıyor, biri güncellenip diğeri unutulamıyor.
+

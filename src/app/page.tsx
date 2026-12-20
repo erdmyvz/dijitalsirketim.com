@@ -5,6 +5,7 @@ import Ajanlar from "@/components/Ajanlar";
 import Moduller from "@/components/Moduller";
 import Program from "@/components/Program";
 import Durum from "@/components/Durum";
+import ReferansGirisi from "@/components/ReferansGirisi";
 import Gorusme from "@/components/Gorusme";
 import Sss from "@/components/Sss";
 import Footer from "@/components/Footer";
@@ -20,6 +21,7 @@ export default function AnaSayfa() {
         <Moduller />
         <Program />
         <Durum />
+        <ReferansGirisi />
         <Gorusme />
         <Sss />
       </main>

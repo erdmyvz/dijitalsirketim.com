@@ -30,7 +30,7 @@ için pazarlama yapanlar.
 |---|---|---|
 | 1 | Görüşmeden önce tanıtan site | **şimdi** |
 | 2 | Gerçekten çalışan arka plan | sıradaki |
-| 3 | Birkaç şirketle çalışıp referans biriktirmek | sonra |
+| 3 | Birkaç şirketle çalışıp referans biriktirmek | başladı |
 | 4 | Ekip kurup büyümek | sonra |
 
 **Çalışma ilkesi — Erdem'in kendi ifadesiyle:** "Amerikayı yeniden
@@ -61,6 +61,13 @@ doğrudan ödeme alınmaz. Tek çağrı görüşme formu.
   alınmış ama nameserver'lar Vercel'de (`ns1/ns2.vercel-dns.com`), bu
   yüzden İsimtescil tarafında yapılacak bir şey yok: Vercel → Domains →
   `www.xn--dijitalirketim-1zc.com.tr`. Yönlendirme kodu hazır.
+- **Yıldız Beauty Home'un sonuç rakamları.** Referans sayfasındaki
+  "Sonuç" bölümü bilerek boş: randevu sayısı, yorum sayısı ya da harita
+  görüntülenmesi gibi ölçülmüş bir veri geldiğinde
+  `src/data/referanslar.ts` içindeki `sonuc` alanına yazılır.
+- **Memnuniyet videosu.** Yıldız Hanım çekecek. Geldiğinde aynı
+  dosyadaki `video` alanına başlık ve bağlantı girilir; alan boşken
+  sayfada hiçbir şey çizilmiyor, yani "yakında" vaadi verilmiyor.
 - **Anahtar yenileme ertelendi.** 3 Eylül'de sohbete yapıştırılan
   anahtarlar, Erdem'in kararıyla sistemler oturduktan sonra topluca
   yenilenecek.
@@ -87,6 +94,18 @@ Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 ---
 
 ## Tamamlananlar
+
+### 2026-12-20 · `/referanslar` sayfası ve Yıldız Beauty Home çalışması
+
+İlk gerçek referans yayında. İşletme sahibinin adının ve çalışmanın
+yayınlanmasına onayı alındı. Sayfa beş bölüm: bizden önceki tablo,
+hazırlık, kurulan kanallar (merkezde marka, çevresinde beş kanal —
+masaüstünde SVG şema, mobilde dikey kartlar), yorum→tekrar randevu
+döngüsü ve mevcut sistemle yapılacaklar. **Sonuç rakamı yok**; ölçüm
+bitince eklenecek. Metin `src/data/referanslar.ts`'te, şema
+`src/components/referanslar/KanalHaritasi.tsx`'te. Navbar, footer,
+sitemap ve ana sayfaya giriş bloğu eklendi; alt sayfadan da çalışsın
+diye bütün çapa bağlantıları `/#...` biçimine geçti.
 
 ### 2026-12-16 — Veritabanı kuruldu, program başlıkları dolduruldu
 `gorusme_talepleri` tablosu `epcmerkezim` Supabase projesine kuruldu

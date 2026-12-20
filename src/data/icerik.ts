@@ -262,7 +262,7 @@ export const FAZLAR: Faz[] = [
     no: "03",
     baslik: "İlk işletmeler",
     metin:
-      "Birkaç işletmeyle birebir çalışıp sonuçları ölçmek. Referans ancak gerçek sonuçtan sonra yazılır.",
+      "Birkaç işletmeyle birebir çalışıp sonuçları ölçmek. Yapılan iş referans sayfasında yazılı; sonuç rakamı ancak ölçüm bitince eklenir.",
     durum: "sonra",
   },
   {

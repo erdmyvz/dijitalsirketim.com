@@ -1,12 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
+// Çapalar "/" ile başlar: /referanslar gibi bir alt sayfadan
+// tıklandığında da ana sayfanın doğru bölümüne gider.
 const BAGLANTILAR = [
-  { href: "#ajanlar", etiket: "Ajanlar" },
-  { href: "#moduller", etiket: "Modüller" },
-  { href: "#program", etiket: "Program" },
-  { href: "#sss", etiket: "SSS" },
+  { href: "/#ajanlar", etiket: "Ajanlar" },
+  { href: "/#moduller", etiket: "Modüller" },
+  { href: "/#program", etiket: "Program" },
+  { href: "/referanslar", etiket: "Referanslar" },
+  { href: "/#sss", etiket: "SSS" },
 ];
 
 /**
@@ -33,33 +37,33 @@ export default function Navbar() {
       style={{ top: "env(safe-area-inset-top, 0px)" }}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-        <a href="#ust" className="flex items-center gap-2.5">
+        <Link href="/#ust" className="flex items-center gap-2.5">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500 text-[13px] font-bold text-white">
             D
           </span>
           <span className="text-[15px] font-semibold tracking-[-0.01em]">
             Dijital Şirketim
           </span>
-        </a>
+        </Link>
 
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-6 md:flex lg:gap-7">
           {BAGLANTILAR.map((b) => (
-            <a
+            <Link
               key={b.href}
               href={b.href}
               className="text-sm text-zinc-400 transition-colors hover:text-zinc-100"
             >
               {b.etiket}
-            </a>
+            </Link>
           ))}
         </div>
 
-        <a
-          href="#gorusme"
+        <Link
+          href="/#gorusme"
           className="flex-none rounded-full bg-indigo-500 px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-indigo-400 sm:px-5 sm:text-sm"
         >
           Görüşme ayarla
-        </a>
+        </Link>
       </nav>
     </header>
   );
