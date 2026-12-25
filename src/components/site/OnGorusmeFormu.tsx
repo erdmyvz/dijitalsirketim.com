@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { WHATSAPP_NUMARASI } from "@/data/icerik";
 import { BELIRTILER, KAYNAKLAR } from "@/data/site";
-import { useBelirti } from "./BelirtiSaglayici";
 
 type Durum = "hazir" | "gonderiliyor" | "basarili" | "hata";
 
@@ -15,8 +14,8 @@ type Alanlar = {
 };
 
 const ALAN =
-  "w-full min-h-12 rounded-lg border border-hat bg-kagit px-4 py-3 text-[16px] text-murekkep placeholder:text-[#6b827b] focus:border-cam";
-const ETIKET = "mb-1.5 block text-[15px] font-semibold";
+  "w-full min-h-13 rounded-2xl border border-transparent bg-gumus px-4 py-3 text-[17px] text-murekkep placeholder:text-[#76767b]";
+const ETIKET = "mb-2 block text-[15px] font-medium";
 
 function whatsappBaglantisi(a: Alanlar | null) {
   const satirlar = ["Merhaba, işletmem için ön görüşme ayarlamak istiyorum."];
@@ -34,7 +33,6 @@ function whatsappBaglantisi(a: Alanlar | null) {
  * Kayıt başarısız olursa yazılanlar WhatsApp mesajına hazır geçer.
  */
 export default function OnGorusmeFormu() {
-  const { belirtiId, secildi, biliyor, sec } = useBelirti();
   const [durum, setDurum] = useState<Durum>("hazir");
   const [referans, setReferans] = useState("");
   const [hata, setHata] = useState("");
@@ -46,14 +44,9 @@ export default function OnGorusmeFormu() {
     const fd = new FormData(form);
     const oku = (ad: string) => String(fd.get(ad) ?? "").trim();
 
-    const secili = BELIRTILER.find((b) => b.id === oku("belirti"));
     const satirlar = [
-      secili && `Belirti: ${secili.metin}`,
-      secili &&
-        biliyor &&
-        `${secili.sayi}: ${biliyor === "evet" ? "biliyor" : "bilmiyor"}`,
+      oku("belirti") && `Belirti: ${oku("belirti")}`,
       oku("kaynak") && `Nereden buldu: ${oku("kaynak")}`,
-      oku("not") && `Not: ${oku("not")}`,
     ].filter(Boolean);
 
     const alanlar: Alanlar = {
@@ -87,7 +80,7 @@ export default function OnGorusmeFormu() {
 
   if (durum === "basarili") {
     return (
-      <div role="status" className="rounded-xl bg-kagit p-7 text-murekkep sm:p-9">
+      <div role="status" className="rounded-[28px] bg-kagit p-7 text-murekkep sm:p-9">
         <h3 className="baslik text-3xl">Talebiniz ulaştı</h3>
         <p className="mt-4 text-[17px] leading-relaxed">
           Erdem Yavuz sizi verdiğiniz numaradan arayacak.
@@ -102,7 +95,7 @@ export default function OnGorusmeFormu() {
           href={whatsappBaglantisi(null)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex min-h-12 items-center rounded-lg border border-cam px-5 font-semibold text-cam hover:bg-sis"
+          className="mt-6 inline-flex min-h-12 items-center rounded-full bg-gumus px-6 font-medium hover:bg-hat"
         >
           WhatsApp’tan yaz
         </a>
@@ -113,7 +106,7 @@ export default function OnGorusmeFormu() {
   return (
     <form
       onSubmit={gonder}
-      className="rounded-xl bg-kagit p-5 text-murekkep sm:p-8"
+      className="rounded-[28px] bg-kagit p-6 text-murekkep sm:p-9"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -165,15 +158,12 @@ export default function OnGorusmeFormu() {
           <select
             id="belirti"
             name="belirti"
-            value={secildi ? belirtiId : ""}
-            onChange={(e) => sec(e.target.value)}
+            defaultValue=""
             className={ALAN}
           >
             <option value="">Emin değilim</option>
             {BELIRTILER.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.metin}
-              </option>
+              <option key={b}>{b}</option>
             ))}
           </select>
         </div>
@@ -188,26 +178,14 @@ export default function OnGorusmeFormu() {
             ))}
           </select>
         </div>
-        <div className="sm:col-span-2">
-          <label htmlFor="not" className={ETIKET}>
-            Eklemek istediğiniz <span className="font-normal text-soluk">(isteğe bağlı)</span>
-          </label>
-          <textarea
-            id="not"
-            name="not"
-            rows={3}
-            maxLength={700}
-            className={`${ALAN} resize-y`}
-          />
-        </div>
       </div>
 
       {durum === "hata" && (
         <div
           role="alert"
-          className="mt-5 rounded-lg border border-isaret bg-[#fdf1ee] p-4 text-[15px]"
+          className="mt-5 rounded-2xl border border-hata bg-[#fdf1f0] p-4 text-[15px]"
         >
-          <p className="font-semibold text-isaret">{hata}</p>
+          <p className="font-semibold text-hata">{hata}</p>
           <a
             href={whatsappBaglantisi(kacan)}
             target="_blank"
@@ -223,15 +201,15 @@ export default function OnGorusmeFormu() {
         <button
           type="submit"
           disabled={durum === "gonderiliyor"}
-          className="min-h-12 rounded-lg bg-cam px-6 text-[16px] font-semibold text-white transition-colors hover:bg-cam-koyu disabled:opacity-60"
+          className="min-h-13 rounded-full bg-gece px-7 text-[17px] font-medium text-white transition-colors hover:bg-gece-acik disabled:opacity-60"
         >
-          {durum === "gonderiliyor" ? "Gönderiliyor…" : "Ücretsiz görüşme iste"}
+          {durum === "gonderiliyor" ? "Gönderiliyor…" : "Görüşme iste"}
         </button>
         <a
           href={whatsappBaglantisi(null)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-12 items-center rounded-lg border border-hat px-5 text-[16px] font-semibold hover:border-cam"
+          className="inline-flex min-h-13 items-center rounded-full bg-gumus px-7 text-[17px] font-medium transition-colors hover:bg-hat"
         >
           WhatsApp’tan yaz
         </a>

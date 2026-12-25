@@ -48,29 +48,15 @@ doğrudan ödeme alınmaz. Tek çağrı görüşme formu.
 
 ## Sıradaki Görev
 
-### 1. Şirket Doktoru panelini yayına almak
+### 1. `sistem.py`'yi panelin kayıtlarına bağlamak
 
-Kod `sirket-doktoru-paneli` dalında hazır ve yerelde denendi. Sırayla:
-
-1. `supabase/sirket-doktoru.sql`, `epcmerkezim` SQL Editor'da çalışır.
-2. Kayıtlar `scripts/sirket-doktoru-aktar.mjs` ile o gün yeniden
-   çıkarılıp yüklenir. Çıktı depoya konmaz.
-3. Erdem Vercel'de aşağıdaki iki Supabase değişkenini ve
-   `PANEL_SIFRE_OZETI`'ni girer (`npm run panel-sifre`).
-4. Dal `main`'e alınır, canlıda giriş ve bir ölçüm denenir.
-5. SSD'deki `sistem.py` panelin kayıtlarını okuyacak hale gelir. O güne
-   kadar ajanlar SSD'deki eski kopyayı görür.
+Panel yayında, asıl kayıt artık `epcmerkezim` içindeki `sd_`
+tablolarında. SSD'deki `sistem.py` ve ajanlar ise 25 Aralık 2026
+tarihli eski kopyayı okuyor. Bağlanana kadar yeni kayıt yalnız panelden
+girilir.
 
 ### 2. Erdem'in yapması gerekenler (kod değil)
 
-- **Vercel ortam değişkenlerini `epcmerkezim`'e çevir.** Tablo
-  16 Aralık 2026'da o projeye kuruldu (bkz. KARARLAR.md). Supabase →
-  epcmerkezim → Project Settings → API'den Project URL ve service_role
-  anahtarını alıp Vercel'de `NEXT_PUBLIC_SUPABASE_URL` ve
-  `SUPABASE_SERVICE_ROLE_KEY` olarak **Production** ortamına ekle,
-  sonra son dağıtımı Redeploy et. Değişken değişikliği yalnızca yeni
-  dağıtımlara uygulanıyor; `x-ds-surum` başlığı hangi derlemenin
-  yayında olduğunu söyler.
 - **`www` alt alan adını Vercel'e ekle.** Alan adı İsimtescil'den
   alınmış ama nameserver'lar Vercel'de (`ns1/ns2.vercel-dns.com`), bu
   yüzden İsimtescil tarafında yapılacak bir şey yok: Vercel → Domains →
@@ -109,7 +95,22 @@ Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 
 ## Tamamlananlar
 
-### 2026-12-25 · Yeni ana sayfa (`yeni-site` dalı, yayın onayı bekliyor)
+### 2026-12-25 · Şirket Doktoru paneli (`/panel`)
+
+Yalnız Erdem'in girdiği iş takip ekranı: firmalar, sıradaki adım,
+teşhis, ölçüm, iş, yayın izni. SSD kayıtları `epcmerkezim`'e taşındı.
+Vercel'deki Supabase değişkenleri de aynı gün duraklatılmış eski
+projeden `epcmerkezim`'e çevrildi; görüşme formu da oraya yazıyor.
+
+### 2026-12-25 · Gece mavisi, görsel ağırlıklı site
+
+Ana sayfa, referanslar, paylaşım kartı, simge ve yasal sayfalar yeni
+kimliğe geçti. Açılışta kaydırdıkça oynayan 21 küre var
+(`Akis.tsx`); hareketi azaltan cihazlarda tek kareye düşer. Ön muayene,
+yol karşılaştırma ve kanal haritası bileşenleri kaldırıldı. Gizlilik
+metni formdaki alanlarla eşitlendi. 1440 ve 375 px'te denendi.
+
+### 2026-12-25 · Yeni ana sayfa
 
 Müşteri sitesi sıfırdan kuruldu: açık tema, tek yazı ailesi (Archivo),
 belirti seçince değişen ön muayene, örnek hesap, dört adım, örnek iş,

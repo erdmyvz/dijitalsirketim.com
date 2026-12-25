@@ -2,7 +2,7 @@ import Reveal from "@/components/Reveal";
 import { vitrinFirmasi, type VitrinSonuc } from "@/data/vitrin";
 
 /**
- * "Ne yaptık, ne değişti, sırada ne var." Veri panelden gelir
+ * "Ne yaptık, ne değişti, sırada ne var." Veri Büyüyen Sistem'den gelir
  * (bkz. src/data/vitrin.ts); burada metin ya da rakam yazılmaz.
  *
  * Kontrol günü yerine ay gösteriliyor: gün bir hafta kayınca sayfa
@@ -22,9 +22,9 @@ function ayYaz(tarih: string) {
 
 function Sonuc({ s }: { s: VitrinSonuc }) {
   return (
-    <li className="border-t border-hat py-4 first:border-t-0 first:pt-0 last:pb-0">
-      <p className="text-[16px] text-soluk">{s.gosterge}</p>
-      <p className="mt-1 text-3xl font-bold tabular-nums tracking-[-0.02em]">
+    <li>
+      <p className="text-[17px] text-soluk">{s.gosterge}</p>
+      <p className="mt-1 text-[2.75rem] font-semibold leading-none tabular-nums tracking-[-0.03em]">
         {s.once !== null && (
           <>
             <span className="text-soluk">{sayi.format(s.once)}</span>
@@ -35,11 +35,11 @@ function Sonuc({ s }: { s: VitrinSonuc }) {
           </>
         )}
         {sayi.format(s.sonra)}
-        <span className="ml-2 text-[16px] font-medium text-soluk">
+        <span className="ml-2 text-[17px] font-medium text-soluk">
           {s.birim}
         </span>
       </p>
-      <p className="mt-1.5 text-[16px] text-soluk">
+      <p className="mt-2 text-[15px] text-soluk">
         {s.once_tarih && `${ayYaz(s.once_tarih)} – `}
         {ayYaz(s.sonra_tarih)}
         {s.sonuc === "yaramadi" && " · işe yaramadı"}
@@ -48,80 +48,78 @@ function Sonuc({ s }: { s: VitrinSonuc }) {
   );
 }
 
+function Satir({ ad, alt }: { ad: string; alt: string }) {
+  return (
+    <li className="border-t border-hat py-4 last:pb-0">
+      <p className="text-[19px] font-medium leading-6 tracking-[-0.015em]">
+        {ad}
+      </p>
+      <p className="mt-1 text-[15px] text-soluk">{alt}</p>
+    </li>
+  );
+}
+
+const KART = "rounded-[28px] bg-kagit p-7";
+const BASLIK = "text-[23px] font-semibold tracking-[-0.025em]";
+
 export default async function Gelisim({ id }: { id: string }) {
   const firma = await vitrinFirmasi(id);
   if (!firma) return null;
 
-  const kart = "h-full rounded-xl border bg-kagit p-5 sm:p-6";
-
   return (
-    <section className="border-b border-hat">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+    <section className="bg-gumus py-24 sm:py-32">
+      <div className="mx-auto max-w-[1120px] px-5 sm:px-8">
         <Reveal>
-          <h3 className="max-w-2xl baslik text-[1.75rem] sm:text-4xl">
-            Ne yaptık, ne değişti, sırada ne var
+          <h3 className="baslik text-center text-[2.4rem] sm:text-[4rem]">
+            Bugün neredeyiz?
           </h3>
         </Reveal>
-        <div className="mt-10 grid gap-3 lg:grid-cols-3">
-          <Reveal>
-            <div className={`${kart} border-hat`}>
-              <h4 className="font-semibold text-cam">Ne yaptık</h4>
-              <ul className="mt-5 space-y-4">
-                {firma.yapilanlar.map((y) => (
-                  <li key={y.baslik}>
-                    <p className="font-semibold leading-6 tracking-[-0.01em]">
-                      {y.baslik}
-                    </p>
-                    <p className="mt-0.5 text-[16px] text-soluk">
-                      {ayYaz(y.baslangic)} · {y.durum}
-                    </p>
-                  </li>
+        <div className="mt-14 grid gap-3 sm:gap-5 lg:grid-cols-3">
+          <div className={KART}>
+            <h4 className={BASLIK}>Yaptık</h4>
+            <ul className="mt-5">
+              {firma.yapilanlar.map((y) => (
+                <Satir
+                  key={y.baslik}
+                  ad={y.baslik}
+                  alt={`${ayYaz(y.baslangic)}, ${y.durum}`}
+                />
+              ))}
+            </ul>
+          </div>
+          <div className={`${KART} flex flex-col`}>
+            <h4 className={BASLIK}>Değişti</h4>
+            {firma.sonuclar.length > 0 ? (
+              <ul className="mt-5 grid gap-7">
+                {firma.sonuclar.map((s) => (
+                  <Sonuc key={`${s.gosterge}-${s.sonra_tarih}`} s={s} />
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-auto pt-10">
+                <span className="baslik block text-[2.5rem]">
+                  Ölçüm sürüyor
+                </span>
+                <span className="mt-3 block text-[17px] leading-relaxed text-soluk">
+                  Rakamı, ölçüm bitince ve işletme sahibi izin verince
+                  yazıyoruz.
+                </span>
+              </p>
+            )}
+          </div>
+          {firma.siradaki.length > 0 && (
+            <div className={KART}>
+              <h4 className={BASLIK}>Sırada</h4>
+              <ul className="mt-5">
+                {firma.siradaki.map((s) => (
+                  <Satir
+                    key={s.baslik}
+                    ad={s.olcu}
+                    alt={`Ölçüm ${ayYaz(s.kontrol)}`}
+                  />
                 ))}
               </ul>
             </div>
-          </Reveal>
-
-          <Reveal delayMs={60}>
-            <div className={`${kart} border-cam`}>
-              <h4 className="font-semibold text-cam">Ne değişti</h4>
-              {firma.sonuclar.length > 0 ? (
-                <ul className="mt-5">
-                  {firma.sonuclar.map((s) => (
-                    <Sonuc key={`${s.gosterge}-${s.sonra_tarih}`} s={s} />
-                  ))}
-                </ul>
-              ) : (
-                <>
-                  <p className="mt-5 font-semibold leading-6 tracking-[-0.01em]">
-                    Ölçüm sürüyor
-                  </p>
-                  <p className="mt-1.5 text-[16px] leading-relaxed text-soluk">
-                    Rakam, ölçüm kesinleşince ve işletme sahibi izin verince buraya
-                    yazılır. İşe yaramayan iş de yazılır.
-                  </p>
-                </>
-              )}
-            </div>
-          </Reveal>
-
-          {firma.siradaki.length > 0 && (
-            <Reveal delayMs={120}>
-              <div className={`${kart} border-hat`}>
-                <h4 className="font-semibold">Sırada ne var</h4>
-                <ul className="mt-5 space-y-4">
-                  {firma.siradaki.map((s) => (
-                    <li key={s.baslik}>
-                      <p className="font-semibold leading-6 tracking-[-0.01em]">
-                        {s.olcu}
-                      </p>
-                      <p className="mt-0.5 text-[16px] text-soluk">
-                        {s.baslik} · ölçüm {ayYaz(s.kontrol)}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
           )}
         </div>
       </div>

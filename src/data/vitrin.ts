@@ -4,7 +4,7 @@ import type { Vitrin } from "@/lib/doktor/kurallar";
 import yedek from "./vitrin.json";
 
 /**
- * Referanslar sayfasının ve ana sayfadaki örnek işin durum ve rakamları.
+ * Referanslar sayfasının durum ve rakamları.
  *
  * Kaynak, paneldeki "Referansları güncelle" düğmesinin yazdığı son
  * hâldir. Süzgeç `kurallar.ts` içindeki `vitrin()`: ad ve çalışma izni

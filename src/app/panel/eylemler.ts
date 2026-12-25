@@ -215,9 +215,8 @@ export async function izinYaz(
           firmalar: v.firmalar.map((f) => (f.id === yeni.id ? yeni : f)),
         }),
       );
-      revalidatePath("/");
       revalidatePath("/referanslar");
-      return { tamam: "Yazıldı. Referanslar ve ana sayfa da güncellendi." };
+      return { tamam: "Yazıldı. Referanslar sayfası da güncellendi." };
     }
     return { tamam: "Yazıldı. Yayına çıkması için Referanslar'ı güncelle." };
   });
@@ -229,11 +228,10 @@ export async function izinYaz(
 export async function vitrinYayinla(): Promise<FormDurumu> {
   const s = await dene(async () => {
     await vitrinKaydet(k.vitrin(await veriOku()));
-    return { tamam: "Referanslar ve ana sayfa güncellendi." };
+    return { tamam: "Referanslar sayfası güncellendi." };
   });
   if (s.tamam) {
     revalidatePath("/panel", "layout");
-    revalidatePath("/");
     revalidatePath("/referanslar");
   }
   return s;

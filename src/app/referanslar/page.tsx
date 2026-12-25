@@ -1,18 +1,39 @@
 import type { Metadata } from "next";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import AltBilgi from "@/components/site/AltBilgi";
-import UstBar from "@/components/site/UstBar";
 import Reveal from "@/components/Reveal";
-import KanalHaritasi from "@/components/referanslar/KanalHaritasi";
+import AltBilgi from "@/components/site/AltBilgi";
+import { Isaret } from "@/components/site/Marka";
+import UstBar from "@/components/site/UstBar";
+import Dongu from "@/components/referanslar/Dongu";
 import Gelisim from "@/components/referanslar/Gelisim";
 import { REFERANSLAR } from "@/data/referanslar";
+import musteri from "@/gorsel/musteri.webp";
+import operasyon from "@/gorsel/operasyon.webp";
+import para from "@/gorsel/para.webp";
+import satis from "@/gorsel/satis.webp";
+import sehir from "@/gorsel/sehir.webp";
+import urun from "@/gorsel/urun.webp";
 
 export const metadata: Metadata = {
   title: "Yapılan iş | Dijital Şirketim",
   description:
-    "Yıldız Beauty Home için yapılan çalışma: yanlış işletme kayıtlarının düzeltilmesinden çok kanallı müşteri akışına kadar adım adım ne yapıldı.",
+    "Yıldız Beauty Home için yapılan çalışma: yanlış harita konumundan beş kanallı müşteri akışına, adım adım.",
   alternates: { canonical: "/referanslar" },
 };
+
+/** Kanal kutularındaki nesne; anahtar `referanslar.ts`'teki kanal kimliği. */
+const KANAL_GORSEL: Record<string, StaticImageData> = {
+  haritalar: musteri,
+  "web-sitesi": operasyon,
+  instagram: urun,
+  telegram: satis,
+  "ucretli-reklam": para,
+};
+
+const KAP = "mx-auto max-w-[1120px] px-5 sm:px-8";
+const BOLUM = "py-24 sm:py-32";
+const H3 = "baslik text-[2.4rem] sm:text-[4rem]";
 
 /**
  * Referans sayfası. Bugün tek kayıt var; REFERANSLAR dizisine yenisi
@@ -32,172 +53,105 @@ export default function ReferanslarSayfasi() {
     <>
       <UstBar />
       <main className="flex-1">
-        <section className="border-b border-hat">
-          <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-            <Reveal>
-              <h1 className="max-w-3xl baslik text-[2.4rem] sm:text-6xl">
-                Yaptığımız işi adım adım yazıyoruz
-              </h1>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-soluk">
-                Aşağıdaki çalışmalar gerçekten yapıldı ve işletme sahiplerinin
-                onayıyla yayınlanıyor. Rakamı ancak ölçüm tamamlanınca ve
-                işletme sahibi izin verince yazıyoruz: ondan önce &quot;şu
-                kadar arttı&quot; demek, arkasında veri olmayan bir vaat olur.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
+        <h1 className="sr-only">Yaptığımız işler</h1>
         {REFERANSLAR.map((r) => (
           <article key={r.id}>
-            {/* Başlık */}
-            <section className="border-b border-hat">
-              <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+            {/* Açılış */}
+            <section className="overflow-hidden bg-kagit text-center">
+              <div className={`${KAP} pt-20 sm:pt-28`}>
+                <p className="text-[19px] font-medium sm:text-[21px]">
+                  {r.isletme}
+                </p>
+                <p className="mt-1 text-[17px] text-soluk">
+                  {r.sektor}
+                  {r.durum === "devam" && ", çalışma sürüyor"}
+                </p>
+                <h2 className="baslik mx-auto mt-5 max-w-[14ch] text-[3rem] sm:text-[5.75rem]">
+                  {r.baslik}
+                </h2>
+                <p className="mx-auto mt-6 max-w-2xl text-[19px] leading-relaxed text-soluk sm:text-[23px]">
+                  {r.ozet}
+                </p>
+              </div>
+              <Image
+                src={sehir}
+                alt="Beyaz şehir maketinde yanlış konumdan doğru konuma giden yol"
+                preload
+                sizes="100vw"
+                className="gorsel-ust-erir mt-6 min-h-[270px] w-full sm:min-h-[420px] object-cover"
+              />
+            </section>
+
+            {/* Başladığımızda */}
+            <section className={`${BOLUM} bg-gece-koyu text-white`}>
+              <div className={KAP}>
                 <Reveal>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="rounded-md bg-cam px-3 py-1 text-[14px] font-semibold text-white">
-                      {r.sektor}
-                    </span>
-                    {r.durum === "devam" && (
-                      <span className="rounded-md border border-cam px-3 py-1 text-[14px] font-semibold text-cam">
-                        Çalışma sürüyor
+                  <h3 className={H3}>Başladığımızda</h3>
+                </Reveal>
+                <ul className="mt-10">
+                  {r.problemler.map((p) => (
+                    <li
+                      key={p.baslik}
+                      className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-1 border-t border-white/15 py-5 sm:py-7"
+                    >
+                      <span className="text-[23px] font-semibold tracking-[-0.025em] sm:text-[34px]">
+                        {p.baslik}
                       </span>
-                    )}
-                  </div>
-                  <h2 className="mt-5 baslik text-3xl sm:text-5xl">
-                    {r.isletme}
-                  </h2>
-                  <p className="mt-5 max-w-2xl text-lg leading-relaxed text-soluk">
-                    {r.ozet}
-                  </p>
-                </Reveal>
-              </div>
-            </section>
-
-            {/* Bizden önce */}
-            <section className="border-b border-hat">
-              <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-                <Reveal>
-                  <h3 className="max-w-2xl baslik text-[1.75rem] sm:text-4xl">
-                    Başladığımızda tablo buydu
-                  </h3>
-                </Reveal>
-                <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {r.problemler.map((p, i) => (
-                    <Reveal key={p.baslik} delayMs={i * 60}>
-                      <li className="h-full rounded-xl border border-isaret/35 bg-kagit p-5">
-                        <div className="flex gap-3">
-                          <span
-                            aria-hidden="true"
-                            className="flex-none text-base font-bold leading-6 text-isaret"
-                          >
-                            ✕
-                          </span>
-                          <div>
-                            <p className="font-semibold leading-6 tracking-[-0.01em]">
-                              {p.baslik}
-                            </p>
-                            <p className="mt-1.5 text-[16px] text-soluk">
-                              {p.alt}
-                            </p>
-                          </div>
-                        </div>
-                      </li>
-                    </Reveal>
+                      <span className="text-[17px] text-ay sm:text-[19px]">
+                        {p.alt}
+                      </span>
+                    </li>
                   ))}
                 </ul>
               </div>
             </section>
 
-            {/* Hazırlık */}
-            <section className="border-b border-hat">
-              <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+            {/* Kanallar */}
+            <section className={`${BOLUM} bg-gumus`}>
+              <div className={KAP}>
                 <Reveal>
-                  <h3 className="max-w-2xl baslik text-[1.75rem] sm:text-4xl">
-                    Her kanaldan önce yapılanlar
+                  <h3 className={`${H3} mx-auto max-w-[16ch] text-center`}>
+                    Her kanal tek noktaya çıkıyor.
                   </h3>
-                  <p className="mt-5 max-w-2xl text-lg leading-relaxed text-soluk">
-                    Vitrin kurmadan önce elde ne olduğunu bilmek gerekiyordu.
-                  </p>
                 </Reveal>
-                <ul className="mt-10 grid gap-3 lg:grid-cols-3">
-                  {r.hazirlik.map((h, i) => (
-                    <Reveal key={h.baslik} delayMs={i * 60}>
-                      <li className="h-full rounded-xl border border-hat bg-kagit p-5">
-                        <p className="font-semibold leading-6 tracking-[-0.01em]">
-                          {h.baslik}
+                <ul className="mt-14 grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+                  {r.kanallar.map((k, i) => (
+                    <li
+                      key={k.id}
+                      className={`flex items-center justify-between gap-2 overflow-hidden rounded-[28px] bg-kagit py-3 pl-7 pr-3 sm:flex-col sm:items-start sm:pb-7 sm:pr-7 ${
+                        i > 0 ? "lg:order-2" : ""
+                      }`}
+                    >
+                      <div className="sm:order-2">
+                        <h4 className="text-[23px] font-semibold tracking-[-0.025em]">
+                          {k.ad}
+                        </h4>
+                        <p className="mt-1 text-[17px] leading-snug text-soluk">
+                          {k.alt}
                         </p>
-                        <p className="mt-1.5 text-[16px] leading-relaxed text-soluk">
-                          {h.alt}
-                        </p>
-                      </li>
-                    </Reveal>
+                      </div>
+                      <Image
+                        src={KANAL_GORSEL[k.id]}
+                        alt=""
+                        sizes="220px"
+                        className="w-32 flex-none sm:w-52 sm:self-center"
+                      />
+                    </li>
                   ))}
+                  <li className="order-first flex min-h-44 flex-col justify-between rounded-[28px] bg-gradient-to-br from-gece-acik to-gece-koyu p-7 text-white sm:min-h-52 lg:order-1">
+                    <Isaret className="h-12 w-auto self-start" />
+                    <p className="text-[23px] font-semibold tracking-[-0.025em]">
+                      {r.isletme}
+                    </p>
+                  </li>
                 </ul>
-              </div>
-            </section>
-
-            {/* Kanal haritası */}
-            <section className="border-b border-hat">
-              <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-                <Reveal>
-                  <h3 className="max-w-2xl baslik text-[1.75rem] sm:text-4xl">
-                    Trafik birçok kanaldan geliyor, hepsi tek markaya akıyor
-                  </h3>
-                  <p className="mt-5 max-w-2xl text-lg leading-relaxed text-soluk">
-                    Tek bir kanala bağlı kalmak, o kanal durduğunda işin
-                    durması demek. Her kanalın vitrini ayrı kuruldu, hepsi
-                    aynı yere bakıyor.
-                  </p>
-                </Reveal>
-                <Reveal className="mt-10 block">
-                  <KanalHaritasi referans={r} />
-                </Reveal>
               </div>
             </section>
 
             {/* Döngü */}
-            <section className="border-b border-hat">
-              <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-                <Reveal>
-                  <h3 className="max-w-2xl baslik text-[1.75rem] sm:text-4xl">
-                    Tek seferlik müşteriyi geri getiren sistem
-                  </h3>
-                  <p className="mt-5 max-w-2xl text-lg leading-relaxed text-soluk">
-                    Yeni müşteri bulmak pahalı, gelen müşteriyi geri getirmek
-                    ucuz. Yorum isteme adımı iki işi birden yapıyor: hem
-                    vitrine kanıt koyuyor hem eski müşteriyi geri çağırıyor.
-                  </p>
-                </Reveal>
-                <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-                  {r.dongu.map((d, i) => (
-                    <Reveal key={d.baslik} delayMs={i * 60}>
-                      <li
-                        className={`h-full rounded-xl border p-5 ${
-                          i === r.dongu.length - 1
-                            ? "border-cam bg-sis"
-                            : "border-hat bg-kagit"
-                        }`}
-                      >
-                        <span className="text-sm font-semibold tabular-nums text-cam">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <p className="mt-3 font-semibold leading-6 tracking-[-0.01em]">
-                          {d.baslik}
-                        </p>
-                        <p className="mt-1.5 text-[16px] leading-relaxed text-soluk">
-                          {d.alt}
-                        </p>
-                      </li>
-                    </Reveal>
-                  ))}
-                </ol>
-                <Reveal>
-                  <p className="mt-6 text-sm font-semibold text-cam">
-                    05 → 01: döngü kapanır, müşteri tek seferlik olmaktan
-                    çıkar.
-                  </p>
-                </Reveal>
+            <section className={BOLUM}>
+              <div className={KAP}>
+                <Dongu adimlar={r.dongu} />
               </div>
             </section>
 
@@ -206,22 +160,17 @@ export default function ReferanslarSayfasi() {
           </article>
         ))}
 
-        {/* Görüşme */}
-        <section>
-          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+        <section className={`${BOLUM} text-center`}>
+          <div className={KAP}>
             <Reveal>
-              <h2 className="max-w-2xl baslik text-[1.75rem] sm:text-4xl">
-                Kendi işinizde aynı haritayı çıkaralım mı?
+              <h2 className={`${H3} mx-auto max-w-[14ch]`}>
+                Sıradaki işletme sizinki olsun.
               </h2>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-soluk">
-                Ücretsiz ön görüşmede nerede durduğunuza bakıyor, gördüğümüz ilk
-                sorunu size yazılı olarak gönderiyoruz.
-              </p>
               <Link
                 href="/#gorusme"
-                className="mt-8 inline-flex min-h-12 items-center rounded-lg bg-cam px-6 text-[16px] font-semibold text-white transition-colors hover:bg-cam-koyu"
+                className="mt-9 inline-flex min-h-13 items-center rounded-full bg-gece px-7 text-[17px] font-medium text-white transition-colors hover:bg-gece-acik"
               >
-                Görüşme ayarla
+                Ücretsiz görüşme ayarla
               </Link>
             </Reveal>
           </div>

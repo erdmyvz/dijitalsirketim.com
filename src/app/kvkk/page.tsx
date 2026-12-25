@@ -127,7 +127,7 @@ export default function KvkkSayfasi() {
         Site&apos;de reklam veya takip çerezi kullanılmaz. Ayrıntı için{" "}
         <Link
           href="/gizlilik"
-          className="font-medium text-cam underline underline-offset-4 hover:text-cam-koyu"
+          className="font-medium text-gece underline underline-offset-4 hover:text-gece-acik"
         >
           Gizlilik ve Çerez Politikası
         </Link>

@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Inter } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Tek değişken yazı tipi: genişlik ekseni sayesinde başlık geniş, form
-// etiketi dar. next/font ile kendi sunucumuzdan servis ediliyor.
-const archivo = Archivo({
+// Tek değişken yazı tipi: optik boy ekseni sayesinde büyük başlık ile
+// küçük metin ayrı çizilir. next/font ile kendi sunucumuzdan gelir.
+const inter = Inter({
   subsets: ["latin", "latin-ext"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  axes: ["opsz"],
+  variable: "--font-inter",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title: "Dijital Şirketim | Reklamdan önce işletme teşhisi",
+  title: "Dijital Şirketim | İşletmenizin bütün işi tek noktada",
   description:
-    "Yerel işletmeler için işletme teşhisi: müşteriyi nerede kaybettiğinizi sayılarla buluyor, önce o işi yapıyor ve sonucu ölçüyoruz. İlk görüşme ücretsiz.",
+    "Müşteri bulmaktan ekibe kadar yedi alanın hepsine bakıyor, sorunları tek listede sırayla çözüyor ve sonucu ölçüyoruz. İlk görüşme ücretsiz.",
   keywords: [
     "işletme teşhisi",
     "işletme danışmanlığı",
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Reklamdan önce teşhis | Dijital Şirketim",
+    title: "İşletmenizin bütün işi tek noktada | Dijital Şirketim",
     description:
-      "İşletmenizin müşteriyi nerede kaybettiğini sayılarla buluyoruz. İlk görüşme ücretsiz.",
+      "Yedi alan, tek liste, atlanan iş yok. İlk görüşme ücretsiz.",
     url: SITE_URL,
     siteName: "Dijital Şirketim",
     locale: "tr_TR",
@@ -53,9 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Reklamdan önce teşhis | Dijital Şirketim",
+    title: "İşletmenizin bütün işi tek noktada | Dijital Şirketim",
     description:
-      "İşletmenizin müşteriyi nerede kaybettiğini sayılarla buluyoruz.",
+      "Yedi alan, tek liste, atlanan iş yok.",
   },
 };
 
@@ -63,7 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="tr"
-      className={`h-full antialiased scroll-smooth ${archivo.variable}`}
+      className={`h-full antialiased scroll-smooth ${inter.variable}`}
     >
       <body className="site min-h-full flex flex-col bg-kagit font-sans text-murekkep">
         {children}
