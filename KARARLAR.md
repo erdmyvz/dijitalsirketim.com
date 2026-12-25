@@ -488,3 +488,14 @@ aynı içerik dikey kartlar olarak veriliyor. İki düzen de
 `referanslar.ts`'teki aynı veriyi okuyor; metin iki yere ayrı ayrı
 yazılmıyor, biri güncellenip diğeri unutulamıyor.
 
+## 2026-12-25 · Sonuç rakamı elle yazılmaz, sistemden gelir
+
+Referans sayfasındaki durum ve rakamlar `src/data/vitrin.json`'dan
+okunur. Dosyayı Büyüyen Sistem (`Şirket Doktoru/Sistem`) üretir ve
+süzgeç orada çalışır: ad ve çalışma izni olmayan işletme hiç girmez,
+rakam ise ayrı izin ve iki gerçek ölçüm ister. İşe yaramayan iş de
+listede kalır. Böylece "doğrulanmamış istatistik yazılmaz" kuralı
+hatırlamaya değil koda bağlı.
+
+Site SSD'ye bağlanmıyor; veri dosyası repoya kopyalanıyor. Kopyalama
+yayınlamaz, yayın yine commit ve push ile olur.

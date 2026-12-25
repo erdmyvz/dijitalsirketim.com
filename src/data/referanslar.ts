@@ -6,10 +6,9 @@
  *
  * 1. Buraya yalnızca GERÇEKTEN yapılmış iş yazılır. Uydurma müşteri
  *    yorumu, sahte referans ya da doğrulanmamış istatistik yazılmaz.
- * 2. `sonuc` alanı, elde doğrulanmış bir rakam yoksa `null` kalır.
- *    "Randevular %40 arttı" gibi bir cümle, arkasında ölçüm olmadan
- *    yazılamaz — sayfadaki yol haritası zaten "referans ancak gerçek
- *    sonuçtan sonra yazılır" diyor.
+ * 2. Buraya sonuç rakamı yazılmaz. "Randevular %40 arttı" gibi bir
+ *    cümle, arkasında ölçüm olmadan kurulamaz. Rakamlar izin ve ölçüm
+ *    süzgecinden geçip `vitrin.json` ile gelir (bkz. vitrin.ts).
  *
  * Yıldız Beauty Home kaydı 20 Aralık 2026'da, işletme sahibinin
  * adının ve çalışmanın yayınlanmasına verdiği onayla eklendi.
@@ -41,8 +40,6 @@ export type Referans = {
   kanallar: ReferansKanal[];
   dongu: ReferansMadde[];
   siradaki: ReferansMadde[];
-  /** Doğrulanmış sonuç rakamı yoksa null. Yukarıdaki 2. kurala bakın. */
-  sonuc: string | null;
   /** Memnuniyet videosu çekilince doldurulur. */
   video: { baslik: string; url: string } | null;
 };
@@ -98,10 +95,10 @@ export const REFERANSLAR: Referans[] = [
       {
         id: "haritalar",
         ad: "Haritalar",
-        alt: "Google · Apple · Yandex",
+        alt: "Google · Yandex",
         maddeler: [
           "İşletme kayıtları düzeltildi",
-          "Konum hatası giderildi",
+          "Google'da konum hatası giderildi",
           "Vitrin düzenlendi",
         ],
       },
@@ -110,7 +107,7 @@ export const REFERANSLAR: Referans[] = [
         ad: "Web sitesi",
         alt: "Randevunun toplandığı yer",
         maddeler: [
-          "Randevu alma otomasyonu kuruldu",
+          "Randevu sayfası kuruldu",
           "Talep doğrudan işletmeye düşüyor",
           "Her kanal buraya yönleniyor",
         ],
@@ -122,7 +119,7 @@ export const REFERANSLAR: Referans[] = [
         maddeler: [
           "Vitrin düzenlendi",
           "Görsel, afiş ve fiyat listesi yayınlandı",
-          "Yapılan iş otomatik gönderiye çıkıyor",
+          "Yapılan işlerden gönderi hazırlanıyor",
         ],
       },
       {
@@ -140,8 +137,8 @@ export const REFERANSLAR: Referans[] = [
         ad: "Ücretli reklam",
         alt: "Hızlı ve ölçeklenebilir kaynak",
         maddeler: [
-          "Instagram için Meta reklamları başlatıldı",
-          "Bölgesel Telegram kanallarında reklam verildi",
+          "Instagram için Meta reklamı hazırlandı",
+          "Telegram kanalları için yeni ilan hazırlandı",
           "Bütçe tek markaya yönlendirildi",
         ],
       },
@@ -149,7 +146,7 @@ export const REFERANSLAR: Referans[] = [
 
     dongu: [
       { baslik: "İşlem tamamlanır", alt: "Müşteri memnun ayrılır" },
-      { baslik: "Yorum istenir", alt: "Otomatik ve zamanında" },
+      { baslik: "Yorum istenir", alt: "Her müşteriden aynı şekilde" },
       { baslik: "Yorum vitrine düşer", alt: "Haritalar ve Instagram" },
       { baslik: "Yeni müşteri görür", alt: "Güven yorumdan gelir" },
       { baslik: "Tekrar randevu önerilir", alt: "Aynı müşteri geri gelir" },
@@ -178,7 +175,6 @@ export const REFERANSLAR: Referans[] = [
       },
     ],
 
-    sonuc: null,
     video: null,
   },
 ];

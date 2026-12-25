@@ -1,0 +1,54 @@
+{
+  "guncelleme": "2026-12-25",
+  "firma_sayisi": 1,
+  "olculen_is": 1,
+  "ise_yarayan": 1,
+  "firmalar": [
+    {
+      "id": "yildiz-beauty-home",
+      "ad": "Yıldız Beauty Home",
+      "sektor": "Güzellik merkezi",
+      "ozet": "İşletmenin dijitalde görünürlüğü yoktu; haritalardaki konum yanlış olduğu için gelen müşteri bile başka bir adrese gidiyordu. Önce kayıtlar, sonra her kanalın vitrini ele alındı. Çalışma sürüyor.",
+      "yapilanlar": [
+        {
+          "baslik": "Harita kayıtlarını düzeltme",
+          "baslangic": "2026-11-29",
+          "durum": "sürüyor"
+        },
+        {
+          "baslik": "Düzenli yorum isteme",
+          "baslangic": "2026-11-29",
+          "durum": "tamamlandı"
+        },
+        {
+          "baslik": "Randevu sayfası",
+          "baslangic": "2026-12-05",
+          "durum": "sürüyor"
+        },
+        {
+          "baslik": "Yorum düzenini sürdürme",
+          "baslangic": "2026-12-25",
+          "durum": "sürüyor"
+        }
+      ],
+      "sonuclar": [],
+      "siradaki": [
+        {
+          "baslik": "Randevu sayfası",
+          "olcu": "Talepten randevuya dönüşüm",
+          "kontrol": "2027-01-15"
+        },
+        {
+          "baslik": "Harita kayıtlarını düzeltme",
+          "olcu": "Haritadan gelen etkileşim",
+          "kontrol": "2027-01-29"
+        },
+        {
+          "baslik": "Yorum düzenini sürdürme",
+          "olcu": "Google yorum sayısı",
+          "kontrol": "2027-03-05"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import KanalHaritasi from "@/components/referanslar/KanalHaritasi";
+import Gelisim from "@/components/referanslar/Gelisim";
 import { REFERANSLAR } from "@/data/referanslar";
 
 export const metadata: Metadata = {
@@ -17,10 +18,9 @@ export const metadata: Metadata = {
  * Referans sayfası. Bugün tek kayıt var; REFERANSLAR dizisine yenisi
  * eklendiğinde sayfa kendiliğinden büyür.
  *
- * Sonuç rakamı yazılmıyor — `referanslar.ts`'teki 2. kurala bakın.
- * Yol haritasındaki 3. faz zaten "referans ancak gerçek sonuçtan
- * sonra yazılır" diyor; ölçülmemiş bir artışı buraya yazmak o sözle
- * çelişirdi.
+ * Anlatı `referanslar.ts`'ten, durum ve rakamlar `vitrin.json`'dan
+ * gelir. Rakam elle yazılmaz: izin ve ölçüm süzgeci Büyüyen Sistem'de
+ * (bkz. src/data/vitrin.ts).
  */
 export default function ReferanslarSayfasi() {
   return (
@@ -36,9 +36,9 @@ export default function ReferanslarSayfasi() {
               </h1>
               <p className="mt-5 max-w-2xl font-serif text-lg leading-relaxed text-zinc-400">
                 Aşağıdaki çalışmalar gerçekten yapıldı ve işletme sahiplerinin
-                onayıyla yayınlanıyor. Rakam vermiyoruz: ölçüm tamamlanmadan
-                &quot;şu kadar arttı&quot; demek, arkasında veri olmayan bir
-                vaat olur.
+                onayıyla yayınlanıyor. Rakamı ancak ölçüm tamamlanınca ve
+                işletme sahibi izin verince yazıyoruz: ondan önce &quot;şu
+                kadar arttı&quot; demek, arkasında veri olmayan bir vaat olur.
               </p>
             </Reveal>
           </div>
@@ -231,26 +231,8 @@ export default function ReferanslarSayfasi() {
               </div>
             </section>
 
-            {/* Sonuç */}
-            <section className="border-b border-cizgi">
-              <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-                <Reveal>
-                  <p className="etiket text-zinc-500">Sonuç</p>
-                  {r.sonuc ? (
-                    <p className="mt-5 max-w-2xl font-serif text-lg leading-relaxed text-zinc-300">
-                      {r.sonuc}
-                    </p>
-                  ) : (
-                    <p className="mt-5 max-w-2xl font-serif text-lg leading-relaxed text-zinc-400">
-                      Buraya bir rakam yazmadık. Çalışma sürüyor; ölçüm
-                      tamamlandığında randevu ve yorum sayıları bu bölüme
-                      eklenecek. Doğrulanmamış bir artışı referans diye
-                      yazmak, bu sayfanın anlamını bozardı.
-                    </p>
-                  )}
-                </Reveal>
-              </div>
-            </section>
+            {/* Güncel durum */}
+            <Gelisim id={r.id} />
           </article>
         ))}
 

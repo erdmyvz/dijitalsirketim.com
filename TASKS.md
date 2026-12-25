@@ -61,10 +61,10 @@ doğrudan ödeme alınmaz. Tek çağrı görüşme formu.
   alınmış ama nameserver'lar Vercel'de (`ns1/ns2.vercel-dns.com`), bu
   yüzden İsimtescil tarafında yapılacak bir şey yok: Vercel → Domains →
   `www.xn--dijitalirketim-1zc.com.tr`. Yönlendirme kodu hazır.
-- **Yıldız Beauty Home'un sonuç rakamları.** Referans sayfasındaki
-  "Sonuç" bölümü bilerek boş: randevu sayısı, yorum sayısı ya da harita
-  görüntülenmesi gibi ölçülmüş bir veri geldiğinde
-  `src/data/referanslar.ts` içindeki `sonuc` alanına yazılır.
+- **Yıldız Hanım'dan rakam izni.** Google yorum sayısı ölçüldü ve
+  hazır; izin gelince Büyüyen Sistem'de `izin.rakamlar` açılır,
+  `vitrin --site` komutu çalıştırılır, sayfa rakamı kendisi gösterir.
+  Elle rakam yazılmaz.
 - **Memnuniyet videosu.** Yıldız Hanım çekecek. Geldiğinde aynı
   dosyadaki `video` alanına başlık ve bağlantı girilir; alan boşken
   sayfada hiçbir şey çizilmiyor, yani "yakında" vaadi verilmiyor.
@@ -94,6 +94,20 @@ Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 ---
 
 ## Tamamlananlar
+
+### 2026-12-25 · Referanslar sayfası Büyüyen Sistem'e bağlandı
+
+"Sonuç" bölümünün yerine **"Ne yaptık, ne değişti, sırada ne var"**
+geldi (`src/components/referanslar/Gelisim.tsx`). Veri
+`src/data/vitrin.json`'dan okunuyor; dosyayı SSD'deki
+`Şirket Doktoru/Sistem` üretiyor, elle düzenlenmiyor. İzin veya ölçüm
+yoksa rakam yerine "Ölçüm sürüyor" yazıyor. `referanslar.ts`'teki
+`sonuc` alanı kaldırıldı. 375 px'te yatay taşma yok.
+
+Aynı işte altı cümle iş kayıtlarına göre düzeltildi: Meta reklamı ve
+yeni Telegram ilanı "hazırlandı" (yayınlanmadı), konum düzeltmesi
+yalnız Google için yazıldı, "otomatik" sözleri çıkarıldı. Reklam
+yayına girince ve Yandex adresi düzelince `referanslar.ts` güncellenir.
 
 ### 2026-12-20 · `/referanslar` sayfası ve Yıldız Beauty Home çalışması
 

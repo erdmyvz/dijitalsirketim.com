@@ -25,7 +25,7 @@ export default function ReferansGirisi() {
           <p className="mt-5 max-w-2xl font-serif text-lg leading-relaxed text-zinc-400">
             {ilk.isletme} için yapılan işin tamamı — yanlış işletme
             kayıtlarının düzeltilmesinden çok kanallı müşteri akışına kadar —
-            adım adım yazıldı. Sonuç rakamı yok: ölçüm bitince eklenecek.
+            adım adım yazıldı. Sonuç rakamı ancak ölçüm bitince eklenir.
           </p>
           <Link
             href="/referanslar"
