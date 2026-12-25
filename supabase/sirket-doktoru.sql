@@ -57,8 +57,10 @@ alter table public.sd_isler    enable row level security;
 alter table public.sd_olcumler enable row level security;
 alter table public.sd_dersler  enable row level security;
 
+-- Supabase yeni tabloda üç role de bütün yetkileri kendiliğinden verir;
+-- servis rolünün silme yetkisi de bu yüzden önce geri alınır.
 revoke all on public.sd_bilgi, public.sd_firmalar, public.sd_isler,
-  public.sd_olcumler, public.sd_dersler from anon, authenticated;
+  public.sd_olcumler, public.sd_dersler from anon, authenticated, service_role;
 -- Silme yetkisi bilerek yok: işe yaramayan iş de kayıtta kalır.
 grant select, insert, update on public.sd_bilgi, public.sd_firmalar,
   public.sd_isler, public.sd_olcumler, public.sd_dersler to service_role;
