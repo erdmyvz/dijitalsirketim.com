@@ -33,8 +33,9 @@ export default function GizlilikSayfasi() {
       <Bolum>Ne topluyoruz?</Bolum>
       <Metin>
         <strong>Formu doldurursanız:</strong> ad soyadınız ve telefonunuz
-        (zorunlu); verirseniz e-postanız, işletme adınız, hangi gruba ait
-        olduğunuz ve yazdığınız not. Bunlar size dönüş yapabilmek içindir.
+        (zorunlu); verirseniz işletme adınız ve ilçeniz, seçtiğiniz sorun, bizi
+        nereden bulduğunuz, e-postanız, hangi gruba ait olduğunuz ve yazdığınız
+        not. Bunlar size dönüş yapabilmek içindir.
       </Metin>
       <Metin>
         <strong>Formu doldurmazsanız:</strong> hiçbir kişisel veriniz
@@ -105,7 +106,7 @@ export default function GizlilikSayfasi() {
         haklarınızın tamamı için{" "}
         <Link
           href="/kvkk"
-          className="font-medium text-cam underline underline-offset-4 hover:text-cam-koyu"
+          className="font-medium text-gece underline underline-offset-4 hover:text-gece-acik"
         >
           KVKK Aydınlatma Metni
         </Link>

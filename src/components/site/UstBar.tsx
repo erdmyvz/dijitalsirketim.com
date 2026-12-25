@@ -2,26 +2,26 @@ import Link from "next/link";
 import Marka from "./Marka";
 
 const BAGLANTILAR = [
+  { href: "/#alanlar", etiket: "Yedi alan" },
   { href: "/#nasil", etiket: "Nasıl çalışıyoruz" },
-  { href: "/#isler", etiket: "Neler yapıyoruz" },
   { href: "/referanslar", etiket: "Yapılan iş" },
   { href: "/#sorular", etiket: "Sorular" },
 ];
 
 export default function UstBar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-hat bg-kagit/95 backdrop-blur">
+    <header className="sticky top-0 z-50 h-14 bg-gece-koyu/90 text-white backdrop-blur-xl">
       <nav
         aria-label="Ana menü"
-        className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8"
+        className="mx-auto flex h-full max-w-[1120px] items-center justify-between gap-4 px-5 sm:px-8"
       >
         <Marka />
-        <div className="hidden items-center gap-7 lg:flex">
+        <div className="hidden items-center gap-9 lg:flex">
           {BAGLANTILAR.map((b) => (
             <Link
               key={b.href}
               href={b.href}
-              className="text-[15px] text-soluk underline-offset-4 hover:text-murekkep hover:underline"
+              className="text-[14px] text-white/75 transition-colors hover:text-white"
             >
               {b.etiket}
             </Link>
@@ -29,7 +29,7 @@ export default function UstBar() {
         </div>
         <Link
           href="/#gorusme"
-          className="flex-none rounded-lg bg-cam px-4 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-cam-koyu"
+          className="flex-none rounded-full bg-white px-4 py-2 text-[14px] font-medium text-gece transition-colors hover:bg-ay"
         >
           Görüşme ayarla
         </Link>

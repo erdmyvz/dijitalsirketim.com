@@ -96,7 +96,15 @@ Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 
 ## Tamamlananlar
 
-### 2026-12-25 · Yeni ana sayfa (`yeni-site` dalı, yayın onayı bekliyor)
+### 2026-12-25 · Gece mavisi, görsel ağırlıklı site
+
+Ana sayfa, referanslar, paylaşım kartı, simge ve yasal sayfalar yeni
+kimliğe geçti. Açılışta kaydırdıkça oynayan 21 küre var
+(`Akis.tsx`); hareketi azaltan cihazlarda tek kareye düşer. Ön muayene,
+yol karşılaştırma ve kanal haritası bileşenleri kaldırıldı. Gizlilik
+metni formdaki alanlarla eşitlendi. 1440 ve 375 px'te denendi.
+
+### 2026-12-25 · Yeni ana sayfa
 
 Müşteri sitesi sıfırdan kuruldu: açık tema, tek yazı ailesi (Archivo),
 belirti seçince değişen ön muayene, örnek hesap, dört adım, örnek iş,

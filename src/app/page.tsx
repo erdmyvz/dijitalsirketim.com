@@ -1,18 +1,32 @@
+import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
+import Adimlar from "@/components/site/Adimlar";
+import Akis from "@/components/site/Akis";
 import AltBilgi from "@/components/site/AltBilgi";
-import BelirtiSaglayici from "@/components/site/BelirtiSaglayici";
 import OnGorusmeFormu from "@/components/site/OnGorusmeFormu";
-import OnMuayene from "@/components/site/OnMuayene";
 import UstBar from "@/components/site/UstBar";
-import YolKarsilastirma from "@/components/site/YolKarsilastirma";
-import { REFERANSLAR } from "@/data/referanslar";
-import { ADIMLAR, ISLER, SORULAR, SOZLER } from "@/data/site";
-import { vitrinFirmasi } from "@/data/vitrin";
+import { ALANLAR, SORULAR, SOZLER } from "@/data/site";
+import ekip from "@/gorsel/ekip.webp";
+import heykel from "@/gorsel/heykelk.webp";
+import karar from "@/gorsel/karar.webp";
+import musteri from "@/gorsel/musteri.webp";
+import operasyon from "@/gorsel/operasyon.webp";
+import para from "@/gorsel/para.webp";
+import satis from "@/gorsel/satis.webp";
+import sehir from "@/gorsel/sehir.webp";
+import sokakDikey from "@/gorsel/sokak_d.webp";
+import sokak from "@/gorsel/sokak_y.webp";
+import telefon from "@/gorsel/telefon.webp";
+import urun from "@/gorsel/urun.webp";
 import { SITE_URL } from "@/lib/site";
 
-const KAP = "mx-auto max-w-6xl px-5 sm:px-8";
-const BOLUM = "scroll-mt-16 py-20 sm:py-28";
-const H2 = "baslik text-[2rem] sm:text-[2.75rem]";
+const ALAN_GORSEL = { musteri, satis, operasyon, urun, para, karar, ekip };
+
+const KAP = "mx-auto max-w-[1120px] px-5 sm:px-8";
+const BOLUM = "scroll-mt-14 py-24 sm:py-36";
+const H2 = "baslik text-[2.6rem] sm:text-[4.5rem]";
+const ALT = "mt-5 text-[19px] leading-relaxed sm:text-[23px]";
 
 const yapisalVeri = {
   "@context": "https://schema.org",
@@ -23,203 +37,172 @@ const yapisalVeri = {
   areaServed: "TR",
   founder: { "@type": "Person", name: "Erdem Yavuz" },
   description:
-    "Yerel işletmeler için işletme teşhisi, pazarlama uygulaması ve sonuç ölçümü.",
+    "Yerel işletmelerin sorunlarını yedi alanda tek listeye alıp sırayla çözen ve sonucu ölçen danışmanlık ve uygulama hizmeti.",
 };
 
 /**
- * Müşterinin gördüğü ana sayfa. Tek çağrı var: ön görüşme. Metin
- * `src/data/site.ts`, örnek iş `referanslar.ts` ve `vitrin.json`.
+ * Müşterinin gördüğü ana sayfa. Her bölümde bir fikir ve bir görsel
+ * var; metin `src/data/site.ts`. Tek çağrı: görüşme.
  */
 export default function AnaSayfa() {
-  const ornek = REFERANSLAR[0];
-  const firma = vitrinFirmasi(ornek.id);
-
   return (
-    <BelirtiSaglayici>
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(yapisalVeri) }}
       />
       <UstBar />
       <main className="flex-1">
-        {/* Açılış */}
-        <section className="bg-gradient-to-b from-sis from-60% to-kagit">
-          <div className={`${KAP} pb-16 pt-12 sm:pb-24 sm:pt-20`}>
-            <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-              <h1 className="baslik text-[2.9rem] sm:text-[4.6rem] lg:text-[5.4rem]">
-                Reklamdan önce teşhis.
-              </h1>
-              <div>
-                <p className="text-[18px] leading-relaxed text-murekkep sm:text-[19px]">
-                  İşletmenizin müşteriyi nerede kaybettiğini sayılarla
-                  buluyoruz. Önce o işi yapıyor, sonra aynı sayıya yeniden
-                  bakıyoruz.
-                </p>
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <a
-                    href="#gorusme"
-                    className="inline-flex min-h-13 items-center rounded-lg bg-cam px-6 text-[17px] font-semibold text-white transition-colors hover:bg-cam-koyu"
-                  >
-                    Ücretsiz görüşme ayarla
-                  </a>
-                  <span className="text-[15px] text-soluk">
-                    20–30 dakika, telefonda
-                  </span>
-                </div>
-              </div>
-            </div>
-            <div className="mt-12 sm:mt-16">
-              <OnMuayene />
-            </div>
+        <Akis>
+          <h1 className="baslik max-w-[13ch] text-[3.1rem] sm:text-[5rem] lg:text-[6.25rem]">
+            İşletmenizin bütün işi tek noktada.
+          </h1>
+          <p className="mt-6 max-w-[42ch] text-balance text-[19px] leading-relaxed text-ay sm:text-[23px]">
+            Dağınık sorunları tek listede topluyor, sırayla çözüyoruz.
+          </p>
+          <a
+            href="#gorusme"
+            className="mt-9 inline-flex min-h-13 items-center rounded-full bg-white px-7 text-[17px] font-medium text-gece transition-colors hover:bg-ay"
+          >
+            Ücretsiz görüşme ayarla
+          </a>
+        </Akis>
+
+        {/* Tek liste */}
+        <section className="overflow-hidden bg-gumus">
+          <div
+            className={`${KAP} grid items-center gap-x-6 pt-24 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:py-16`}
+          >
+            <Reveal>
+              <h2 className="baslik text-[3rem] sm:text-[5.25rem]">
+                Tek liste. Atlanan iş yok.
+              </h2>
+              <p className={`${ALT} max-w-md text-soluk`}>
+                Her işin sırası, sorumlusu ve kontrol günü yazılı.
+              </p>
+            </Reveal>
+            <Image
+              src={telefon}
+              alt="Telefon ekranında örnek bir işletmenin yedi alanlık iş listesi"
+              sizes="(min-width: 1024px) 640px, 100vw"
+              className="mx-auto w-full max-w-[680px]"
+            />
           </div>
         </section>
 
-        {/* Neden önce teşhis */}
-        <section className={`${BOLUM} bg-sis`}>
+        {/* Yedi alan */}
+        <section id="alanlar" className={BOLUM}>
           <div className={KAP}>
-            <h2 className={`${H2} max-w-3xl`}>
-              Reklamı büyütmeden önce kaybolan mesajlara bakın
-            </h2>
-            <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-soluk">
-              Ayda 100 mesaj alan bir işletme düşünün. 20 kişi randevu alıyor,
-              15’i geliyor. Reklamı büyütmek de cevap düzenini kurmak da bu
-              sayıyı 30’a çıkarabilir. Hangisinin size uyduğunu teşhis söyler.
-            </p>
-            <div className="mt-12">
-              <YolKarsilastirma />
-            </div>
-          </div>
-        </section>
-
-        {/* Nasıl çalışıyoruz */}
-        <section id="nasil" className={BOLUM}>
-          <div className={KAP}>
-            <h2 className={`${H2} max-w-3xl`}>
-              Her adımın sonunda elinizde yazılı bir şey kalır
-            </h2>
-            <ol className="mt-12 border-t-2 border-murekkep">
-              {ADIMLAR.map((a, i) => (
+            <Reveal>
+              <h2 className={`${H2} mx-auto max-w-[15ch] text-center`}>
+                Yedi alan. Yedisine de bakıyoruz.
+              </h2>
+            </Reveal>
+            <ul className="mt-14 grid grid-cols-2 gap-3 sm:mt-20 sm:gap-5 lg:grid-cols-4">
+              {ALANLAR.map((a, i) => (
                 <li
-                  key={a.ad}
-                  className="grid gap-x-8 gap-y-3 border-b border-hat py-7 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1.1fr)]"
+                  key={a.id}
+                  className={`flex flex-col overflow-hidden rounded-[28px] bg-gumus ${
+                    i === 0 ? "col-span-2" : ""
+                  }`}
                 >
-                  <span className="baslik text-3xl tabular-nums text-cam">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="text-xl font-bold tracking-[-0.01em]">
+                  <div className="px-5 pt-6 sm:px-7 sm:pt-7">
+                    <h3 className="text-[19px] font-semibold tracking-[-0.022em] sm:text-[23px]">
                       {a.ad}
                     </h3>
-                    <p className="dar mt-1 text-[16px] text-soluk">{a.sure}</p>
-                  </div>
-                  <p className="text-[17px] leading-relaxed">{a.is}</p>
-                  <div className="rounded-lg bg-sis p-4">
-                    <p className="dar text-[15px] text-soluk">Elinize geçen</p>
-                    <p className="mt-1 text-[16px] font-semibold leading-snug">
-                      {a.eline}
+                    <p className="mt-1 text-[15px] leading-snug text-soluk sm:text-[17px]">
+                      {a.soru}
                     </p>
                   </div>
+                  <Image
+                    src={ALAN_GORSEL[a.id]}
+                    alt=""
+                    sizes="(min-width: 1024px) 380px, 50vw"
+                    className={`mx-auto mt-auto w-full ${
+                      i === 0 ? "max-w-[320px]" : ""
+                    }`}
+                  />
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
 
-        {/* Örnek iş */}
-        <section className={`${BOLUM} ters bg-cam-koyu text-white`}>
-          <div className={KAP}>
-            <div className="grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-              <div>
-                <p className="text-[16px] text-nane">
-                  {ornek.isletme}, {ornek.sektor.toLocaleLowerCase("tr")}
-                </p>
-                <h2 className={`${H2} mt-4`}>
-                  Harita, müşteriyi başka adrese gönderiyordu
-                </h2>
-                <p className="mt-6 max-w-xl text-[18px] leading-relaxed text-white/85">
-                  Önce işletme kayıtlarına baktık. Google’daki konumu düzelttik,
-                  randevu sayfasını kurduk ve her müşteriden aynı şekilde yorum
-                  isteme düzenini başlattık.
-                </p>
-                <Link
-                  href="/referanslar"
-                  className="mt-8 inline-flex min-h-12 items-center rounded-lg bg-nane px-6 text-[16px] font-semibold text-cam-koyu transition-colors hover:bg-white"
-                >
-                  Yapılan işin tamamını gör
-                </Link>
-              </div>
-              {firma && (
-                <div className="self-start rounded-xl bg-white/[0.07] p-6 sm:p-8">
-                  <h3 className="text-lg font-bold">Bugünkü durum</h3>
-                  <ul className="mt-4 divide-y divide-white/15">
-                    {firma.yapilanlar.map((y) => (
-                      <li
-                        key={y.baslik}
-                        className="flex items-baseline justify-between gap-6 py-3 text-[16px]"
-                      >
-                        {y.baslik}
-                        <span className="dar flex-none text-[15px] text-nane">
-                          {y.durum}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-4 text-[15px] leading-relaxed text-white/75">
-                    Sonuç rakamını, ölçüm kesinleşip işletme sahibi izin
-                    verince yazıyoruz.
-                  </p>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-
-        {/* Neler yapıyoruz */}
-        <section id="isler" className={BOLUM}>
-          <div className={KAP}>
-            <h2 className={`${H2} max-w-3xl`}>
-              Teşhisten çıkan işi kendimiz yapıyoruz
+        {/* Kimin için */}
+        <section className="overflow-hidden bg-[#010616] text-white sm:bg-[#02122d]">
+          <Reveal>
+            <h2
+              className={`${H2} mx-auto max-w-[14ch] px-5 pb-6 pt-24 text-center sm:max-w-none sm:pt-32`}
+            >
+              Kapısı açık her işletme için.
             </h2>
-            <p className="mt-6 max-w-2xl text-[18px] leading-relaxed text-soluk">
-              Hepsini birden satmıyoruz. Listenin başındaki işle başlıyor,
-              sonucuna bakmadan ikinciye geçmiyoruz.
-            </p>
-            <div className="mt-12 grid gap-10 md:grid-cols-3">
-              {ISLER.map((g) => (
-                <div key={g.ad}>
-                  <h3 className="border-b-2 border-murekkep pb-3 text-xl font-bold tracking-[-0.01em]">
-                    {g.ad}
-                  </h3>
-                  <ul className="divide-y divide-hat text-[17px]">
-                    {g.maddeler.map((m) => (
-                      <li key={m} className="py-3 leading-snug">
-                        {m}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+          </Reveal>
+          <Image
+            src={sokak}
+            alt="Akşam vakti yan yana açık dükkânlar: kuaför, kombi servisi, güzellik merkezi, klinik, dil kursu"
+            sizes="100vw"
+            className="hidden w-full sm:block"
+          />
+          <Image
+            src={sokakDikey}
+            alt="Akşam vakti yan yana açık dükkânlar"
+            sizes="100vw"
+            className="w-full sm:hidden"
+          />
+        </section>
+
+        {/* Dört adım */}
+        <section id="nasil" className="scroll-mt-14 py-16 sm:py-24 lg:py-0">
+          <h2 className="sr-only">Nasıl çalışıyoruz</h2>
+          <div className={KAP}>
+            <Adimlar />
+          </div>
+        </section>
+
+        {/* Yapılan iş */}
+        <section className="bg-gumus py-3 sm:py-5">
+          <div className="mx-auto max-w-[1400px] px-3 sm:px-5">
+            <div className="relative overflow-hidden rounded-[32px] bg-kagit">
+              <div className="px-6 pt-14 text-center sm:px-10 sm:pt-20">
+                <Reveal>
+                  <p className="text-[17px] text-soluk">Yıldız Beauty Home</p>
+                  <h2 className={`${H2} mx-auto mt-3 max-w-[16ch]`}>
+                    Harita yanlış kapıyı gösteriyordu.
+                  </h2>
+                  <p className={`${ALT} mx-auto max-w-xl text-soluk`}>
+                    Google’daki konumu düzelttik, randevu sayfasını kurduk.
+                  </p>
+                  <Link
+                    href="/referanslar"
+                    className="mt-7 inline-flex min-h-13 items-center rounded-full bg-gece px-7 text-[17px] font-medium text-white transition-colors hover:bg-gece-acik"
+                  >
+                    Yapılan işi gör
+                  </Link>
+                </Reveal>
+              </div>
+              <Image
+                src={sehir}
+                alt="Beyaz şehir maketinde yanlış konumdan doğru konuma giden yol"
+                sizes="(min-width: 1400px) 1360px, 100vw"
+                className="gorsel-ust-erir mt-6 min-h-[260px] w-full sm:min-h-[340px] object-cover"
+              />
             </div>
           </div>
         </section>
 
         {/* Yazılı sözler */}
-        <section className={`${BOLUM} bg-sis`}>
-          <div
-            className={`${KAP} grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]`}
-          >
-            <div>
-              <h2 className={H2}>Sözleşmede yazan dört söz</h2>
-              <p className="mt-6 max-w-md text-[18px] leading-relaxed text-soluk">
-                Ciro garantisi vermiyoruz. Bizim elimizde olan şeyleri yazıya
-                döküyoruz.
-              </p>
-            </div>
-            <ul className="grid gap-4 sm:grid-cols-2">
+        <section className={BOLUM}>
+          <div className={KAP}>
+            <Reveal>
+              <h2 className={`${H2} max-w-[12ch]`}>Hepsi sözleşmede yazılı.</h2>
+            </Reveal>
+            <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
               {SOZLER.map((s) => (
-                <li key={s.ad} className="rounded-xl bg-kagit p-6">
-                  <h3 className="text-[18px] font-bold leading-snug">{s.ad}</h3>
-                  <p className="mt-3 text-[16px] leading-relaxed text-soluk">
+                <li key={s.ad} className="border-t border-hat pt-5">
+                  <h3 className="text-[21px] font-semibold leading-tight tracking-[-0.022em]">
+                    {s.ad}
+                  </h3>
+                  <p className="mt-2 text-[17px] leading-relaxed text-soluk">
                     {s.metin}
                   </p>
                 </li>
@@ -229,24 +212,32 @@ export default function AnaSayfa() {
         </section>
 
         {/* Sorular */}
-        <section id="sorular" className={BOLUM}>
-          <div
-            className={`${KAP} grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)]`}
-          >
-            <h2 className={H2}>Aramadan önce sorulanlar</h2>
-            <div className="border-t-2 border-murekkep">
+        <section id="sorular" className={`${BOLUM} bg-gumus`}>
+          <div className="mx-auto max-w-[820px] px-5 sm:px-8">
+            <Reveal>
+              <h2 className={`${H2} text-center`}>Merak edilenler</h2>
+            </Reveal>
+            <div className="mt-12">
               {SORULAR.map((s) => (
                 <details key={s.soru} className="group border-b border-hat">
-                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-4 text-[18px] font-semibold leading-snug [&::-webkit-details-marker]:hidden">
+                  <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-5 py-5 text-[19px] font-medium leading-snug tracking-[-0.015em] sm:text-[21px] [&::-webkit-details-marker]:hidden">
                     {s.soru}
-                    <span
+                    <svg
+                      viewBox="0 0 20 20"
                       aria-hidden="true"
-                      className="flex-none text-2xl font-normal leading-none text-cam transition-transform duration-200 group-open:rotate-45"
+                      className="h-5 w-5 flex-none text-soluk transition-transform duration-300 group-open:rotate-180"
                     >
-                      +
-                    </span>
+                      <path
+                        d="M4 7l6 6 6-6"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </summary>
-                  <p className="max-w-prose pb-6 pr-8 text-[17px] leading-relaxed text-soluk">
+                  <p className="max-w-prose pb-7 pr-10 text-[17px] leading-relaxed text-soluk">
                     {s.cevap}
                   </p>
                 </details>
@@ -256,27 +247,43 @@ export default function AnaSayfa() {
         </section>
 
         {/* Görüşme */}
-        <section id="gorusme" className={`${BOLUM} ters bg-cam text-white`}>
+        <section
+          id="gorusme"
+          className="relative scroll-mt-14 overflow-hidden bg-[#000212] text-white"
+        >
+          <Image
+            src={heykel}
+            alt=""
+            sizes="100vw"
+            className="absolute inset-0 hidden h-full w-full -translate-x-[24%] object-cover lg:block"
+          />
           <div
-            className={`${KAP} grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]`}
+            className={`${KAP} relative grid gap-x-16 gap-y-12 py-24 sm:py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]`}
           >
-            <div>
-              <h2 className={H2}>Derdinizi yarım saatte anlatın</h2>
-              <p className="mt-6 max-w-md text-[18px] leading-relaxed text-white/90">
-                Sizi Erdem Yavuz arar. İşinizi, müşterinin nereden geldiğini ve
-                nerede kaybolduğunu konuşursunuz. Sonunda gördüğümüz ilk sorunu
-                yazılı olarak gönderiyoruz.
-              </p>
-              <p className="mt-6 max-w-md text-[17px] leading-relaxed text-white/90">
-                Elinizde varsa hazır tutun: son bir ayda gelen mesaj ya da arama
-                sayısı ve kaçının müşteri olduğu.
-              </p>
+            <div className="lg:flex lg:flex-col lg:justify-end">
+              <h2 className="baslik text-[2.9rem] sm:text-[4.5rem] lg:sr-only">
+                Yarım saat konuşalım.
+              </h2>
+              <Image
+                src={heykel}
+                alt=""
+                sizes="100vw"
+                className="-mx-5 mt-4 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none object-cover sm:mx-0 sm:w-full lg:hidden"
+              />
             </div>
-            <OnGorusmeFormu />
+            <div>
+              <p
+                aria-hidden="true"
+                className="baslik mb-9 hidden text-[4rem] lg:block"
+              >
+                Yarım saat konuşalım.
+              </p>
+              <OnGorusmeFormu />
+            </div>
           </div>
         </section>
       </main>
       <AltBilgi />
-    </BelirtiSaglayici>
+    </>
   );
 }

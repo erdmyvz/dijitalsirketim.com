@@ -20,7 +20,7 @@ export default function LegalSayfa({
       <UstBar />
 
       <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-12 sm:px-6 sm:py-16">
-        <h1 className="baslik text-3xl sm:text-4xl">
+        <h1 className="baslik text-[2.6rem] sm:text-[4rem]">
           {baslik}
         </h1>
         <p className="mt-2 text-sm text-soluk">
@@ -67,7 +67,7 @@ export function Baglanti({
   children: ReactNode;
 }) {
   return (
-    <a href={href} className="font-medium text-cam underline underline-offset-4 hover:text-cam-koyu">
+    <a href={href} className="font-medium text-gece underline underline-offset-4 hover:text-gece-acik">
       {children}
     </a>
   );

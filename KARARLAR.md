@@ -6,6 +6,18 @@
 
 ---
 
+**2026-12-25 — Site Apple çizgisinde yeniden kuruldu; mesaj "tek nokta".**
+Erdem yeşil kimliği ve yazı ağırlıklı sayfayı beğenmedi: "Sadece yazı
+olan bir site bir insan tarafından okunmuyor. Detaylardan çok büyük
+resme odaklanalım." Palet gri, beyaz, gece mavisi; vurgu rengi yok.
+Ana mesaj "İşletmenizin bütün işi tek noktada". Her bölümde bir fikir
+ve bir görsel var. Yazı Inter: SF Pro'nun lisansı web'de izin vermiyor.
+
+Görseller Blender'da bu proje için üretildi, temsilîdir (alt bilgide
+yazıyor). Açılıştaki 21 küre teşhisteki 21 soruyu, Ş'nin altındaki
+nokta her şeyin toplandığı yeri anlatır. Kareler `public/akis`, sabit
+görseller `src/gorsel`. Gerçek işletme fotoğrafı ancak izinle girer.
+
 **2026-12-16 — Program alt başlıkları uyarlanarak yazıldı, kopyalanmadı.**
 Erdem başlıkları Fatih Çoban'ın anlatımından baz almıştı ve içeriği
 doldurmayı istedi. Bir müfredat birebir aktarılmadı: alt başlıklar

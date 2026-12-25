@@ -22,9 +22,8 @@ export type ReferansMadde = {
 export type ReferansKanal = {
   id: string;
   ad: string;
-  /** Kanalın tek cümlelik işlevi; şemada başlığın altına düşer. */
+  /** Kanalda ne yapıldığı, tek cümle. */
   alt: string;
-  maddeler: string[];
 };
 
 export type Referans = {
@@ -32,11 +31,10 @@ export type Referans = {
   isletme: string;
   sektor: string;
   durum: "devam" | "tamamlandi";
-  /** Sayfanın girişindeki iki üç cümle. */
+  /** Şehir maketinin üstündeki tek cümle. */
+  baslik: string;
   ozet: string;
   problemler: ReferansMadde[];
-  hazirlik: ReferansMadde[];
-  /** Şemada merkezin çevresine beş kanal çizilir; mobilde hepsi listelenir. */
   kanallar: ReferansKanal[];
   dongu: ReferansMadde[];
   /** Memnuniyet videosu çekilince doldurulur. */
@@ -49,8 +47,9 @@ export const REFERANSLAR: Referans[] = [
     isletme: "Yıldız Beauty Home",
     sektor: "Güzellik merkezi",
     durum: "devam",
+    baslik: "Harita yanlış kapıyı gösteriyordu.",
     ozet:
-      "İşletmenin dijitalde görünürlüğü yoktu; haritalardaki konum yanlış olduğu için gelen müşteri bile başka bir adrese gidiyordu. Önce kayıtlar düzeltildi, sonra her kanalın vitrini tek tek kuruldu ve hepsi tek markaya bağlandı. Çalışma sürüyor.",
+      "Google’daki konumu düzelttik, beş kanalın vitrinini kurduk, hepsini tek markaya bağladık.",
 
     problemler: [
       {
@@ -75,71 +74,31 @@ export const REFERANSLAR: Referans[] = [
       },
     ],
 
-    hazirlik: [
-      {
-        baslik: "Sosyal medya hesapları detaylıca incelendi",
-        alt: "Ne var, ne eksik, ne yanlış",
-      },
-      {
-        baslik: "Görseller toplandı",
-        alt: "Kullanılabilir arşiv ve yapılan işlerin fotoğrafları istendi",
-      },
-      {
-        baslik: "Vitrin malzemesi hazırlandı",
-        alt: "Afiş, fiyat listesi, hizmetlerin dökümü",
-      },
-    ],
-
     kanallar: [
       {
         id: "haritalar",
         ad: "Haritalar",
-        alt: "Google · Yandex",
-        maddeler: [
-          "İşletme kayıtları düzeltildi",
-          "Google'da konum hatası giderildi",
-          "Vitrin düzenlendi",
-        ],
+        alt: "Google’da konum düzeltildi",
       },
       {
         id: "web-sitesi",
         ad: "Web sitesi",
-        alt: "Randevunun toplandığı yer",
-        maddeler: [
-          "Randevu sayfası kuruldu",
-          "Talep doğrudan işletmeye düşüyor",
-          "Her kanal buraya yönleniyor",
-        ],
+        alt: "Randevu sayfası kuruldu",
       },
       {
         id: "instagram",
         ad: "Instagram",
-        alt: "Vitrin ve günlük görünürlük",
-        maddeler: [
-          "Vitrin düzenlendi",
-          "Görsel, afiş ve fiyat listesi yayınlandı",
-          "Yapılan işlerden gönderi hazırlanıyor",
-        ],
+        alt: "Vitrin düzenlendi",
       },
       {
         id: "telegram",
         ad: "Telegram",
-        alt: "Bölgesel kitle",
-        maddeler: [
-          "Vitrin düzenlendi",
-          "Bölgesel kanallarda görünürlük",
-          "Yakın çevreden müşteri akışı",
-        ],
+        alt: "Bölgesel kanallarda görünüyor",
       },
       {
         id: "ucretli-reklam",
         ad: "Ücretli reklam",
-        alt: "Hızlı ve ölçeklenebilir kaynak",
-        maddeler: [
-          "Instagram için Meta reklamı hazırlandı",
-          "Telegram kanalları için yeni ilan hazırlandı",
-          "Bütçe tek markaya yönlendirildi",
-        ],
+        alt: "Meta ve Telegram ilanı hazırlandı",
       },
     ],
 
