@@ -7,8 +7,9 @@
 
 ## Uzun Vadeli Vizyon
 
-**2026-11-21'de ürün değişti.** Eski "şirket doktoru / check-up / tedavi"
-kurgusu söküldü (bkz. KARARLAR.md). Marka adı ve domain aynı kaldı.
+**2026-12-25'te ana sayfa işletme sahibine döndü.** Hizmet: ön görüşme,
+teşhis, uygulama, ölçüm (bkz. KARARLAR.md). Aşağıdaki iki yarım
+pazarlamacılar için `/sistem` sayfasında duruyor.
 
 **Yeni ürün iki yarımdan oluşuyor:**
 
@@ -94,6 +95,15 @@ Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 ---
 
 ## Tamamlananlar
+
+### 2026-12-25 · Yeni ana sayfa (`yeni-site` dalı, yayın onayı bekliyor)
+
+Müşteri sitesi sıfırdan kuruldu: açık tema, tek yazı ailesi (Archivo),
+belirti seçince değişen ön muayene, örnek hesap, dört adım, örnek iş,
+yazılı sözler, sorular ve form. Metin `src/data/site.ts`, bileşenler
+`src/components/site/`. Form seçilen belirtiyi ve "bizi nereden
+buldunuz" cevabını mesaj alanına yazıyor; veritabanı değişmedi. KVKK
+metni yeni alanlara göre güncellendi. 1280 ve 375 px'te denendi.
 
 ### 2026-12-25 · Referanslar sayfası Büyüyen Sistem'e bağlandı
 

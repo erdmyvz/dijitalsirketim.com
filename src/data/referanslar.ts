@@ -39,7 +39,6 @@ export type Referans = {
   /** Şemada merkezin çevresine beş kanal çizilir; mobilde hepsi listelenir. */
   kanallar: ReferansKanal[];
   dongu: ReferansMadde[];
-  siradaki: ReferansMadde[];
   /** Memnuniyet videosu çekilince doldurulur. */
   video: { baslik: string; url: string } | null;
 };
@@ -150,29 +149,6 @@ export const REFERANSLAR: Referans[] = [
       { baslik: "Yorum vitrine düşer", alt: "Haritalar ve Instagram" },
       { baslik: "Yeni müşteri görür", alt: "Güven yorumdan gelir" },
       { baslik: "Tekrar randevu önerilir", alt: "Aynı müşteri geri gelir" },
-    ],
-
-    siradaki: [
-      {
-        baslik: "Çalışma alanı",
-        alt: "Yıldız Beauty Home'a ayrı alan: görseller, mesajlar ve raporlar bir arada",
-      },
-      {
-        baslik: "Reklam performansı",
-        alt: "Harcama, randevu maliyeti ve getiri tek ekranda",
-      },
-      {
-        baslik: "Ortak gelen kutusu",
-        alt: "Instagram mesajları ve yorumlar tek yerde, cevap taslağı hazır",
-      },
-      {
-        baslik: "Rakip reklamları",
-        alt: "Bölgedeki güzellik merkezleri aylardır hangi reklamı yayınlıyor",
-      },
-      {
-        baslik: "Rakip videoları",
-        alt: "Sektörde tutan videoyu bul, markaya uyarla",
-      },
     ],
 
     video: null,

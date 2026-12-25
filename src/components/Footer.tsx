@@ -25,16 +25,16 @@ export default function Footer() {
           </div>
 
           <nav className="flex flex-col gap-2.5 text-sm">
-            <Link href="/#ajanlar" className="text-zinc-400 transition-colors hover:text-zinc-100">
+            <Link href="/sistem#ajanlar" className="text-zinc-400 transition-colors hover:text-zinc-100">
               Ajanlar
             </Link>
-            <Link href="/#moduller" className="text-zinc-400 transition-colors hover:text-zinc-100">
+            <Link href="/sistem#moduller" className="text-zinc-400 transition-colors hover:text-zinc-100">
               Modüller
             </Link>
-            <Link href="/#program" className="text-zinc-400 transition-colors hover:text-zinc-100">
+            <Link href="/sistem#program" className="text-zinc-400 transition-colors hover:text-zinc-100">
               Program
             </Link>
-            <Link href="/#durum" className="text-zinc-400 transition-colors hover:text-zinc-100">
+            <Link href="/sistem#durum" className="text-zinc-400 transition-colors hover:text-zinc-100">
               Durum
             </Link>
             <Link href="/referanslar" className="text-zinc-400 transition-colors hover:text-zinc-100">

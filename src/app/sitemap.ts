@@ -1,9 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-// Site tek sayfa: ajanlar, modüller, program ve görüşme formu aynı
-// adreste, çapa bağlantılarıyla. Sitemap'te yalnızca gerçek URL'ler
-// olur — çapalar ayrı sayfa değildir.
+// Yalnızca gerçek URL'ler: ana sayfanın çapaları ayrı sayfa değildir.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
@@ -17,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/sistem`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.4,
     },
     {
       url: `${SITE_URL}/kvkk`,

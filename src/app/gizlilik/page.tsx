@@ -105,7 +105,7 @@ export default function GizlilikSayfasi() {
         haklarınızın tamamı için{" "}
         <Link
           href="/kvkk"
-          className="text-indigo-400 underline underline-offset-2 hover:text-indigo-300"
+          className="font-medium text-cam underline underline-offset-4 hover:text-cam-koyu"
         >
           KVKK Aydınlatma Metni
         </Link>

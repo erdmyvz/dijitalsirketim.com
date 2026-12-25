@@ -1,40 +1,29 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Newsreader } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Başlıklar geometrik sans, gövde metni serif — görsellerdeki eşleşme.
-// next/font ile kendi sunucumuzdan servis ediliyor: harici istek yok,
-// düzen kayması (layout shift) yok.
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin-ext"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin-ext"],
-  weight: ["300", "400", "500"],
-  variable: "--font-newsreader",
+// Tek değişken yazı tipi: genişlik ekseni sayesinde başlık geniş, form
+// etiketi dar. next/font ile kendi sunucumuzdan servis ediliyor.
+const archivo = Archivo({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title:
-    "Dijital Şirketim | Çalıştığı kanıtlanmış pazarlamayı markana uyarla",
+  title: "Dijital Şirketim | Reklamdan önce işletme teşhisi",
   description:
-    "Sektöründe çoktan işe yaramış reklamları, videoları ve teklifleri bul, markana uyarla, uygula. Dört ajan ve beş modül: reklam performansı, müşteri çalışma alanları, ortak gelen kutusu, rakip reklamları, rakip video araştırması.",
+    "Yerel işletmeler için işletme teşhisi: müşteriyi nerede kaybettiğinizi sayılarla buluyor, önce o işi yapıyor ve sonucu ölçüyoruz. İlk görüşme ücretsiz.",
   keywords: [
-    "dijital pazarlama",
-    "Meta reklam yönetimi",
-    "ajans yazılımı",
-    "Instagram DM yönetimi",
-    "rakip reklam analizi",
-    "içerik takvimi",
-    "reels senaryo",
+    "işletme teşhisi",
+    "işletme danışmanlığı",
+    "yerel işletme pazarlama",
+    "Google işletme kaydı düzeltme",
+    "müşteri bulma",
   ],
   authors: [{ name: "Erdem Yavuz" }],
   creator: "Erdem Yavuz",
@@ -54,9 +43,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Dijital Şirketim | Amerika'yı yeniden keşfetmeye gerek yok",
+    title: "Reklamdan önce teşhis | Dijital Şirketim",
     description:
-      "Sektöründe çalıştığı kanıtlanmış reklamları ve içerikleri bul, markana uyarla, uygula.",
+      "İşletmenizin müşteriyi nerede kaybettiğini sayılarla buluyoruz. İlk görüşme ücretsiz.",
     url: SITE_URL,
     siteName: "Dijital Şirketim",
     locale: "tr_TR",
@@ -64,9 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dijital Şirketim",
+    title: "Reklamdan önce teşhis | Dijital Şirketim",
     description:
-      "Sektöründe çalıştığı kanıtlanmış pazarlamayı bul, markana uyarla.",
+      "İşletmenizin müşteriyi nerede kaybettiğini sayılarla buluyoruz.",
   },
 };
 
@@ -74,9 +63,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="tr"
-      className={`h-full antialiased scroll-smooth ${jakarta.variable} ${newsreader.variable}`}
+      className={`h-full antialiased scroll-smooth ${archivo.variable}`}
     >
-      <body className="min-h-full flex flex-col bg-zemin font-sans text-zinc-100">
+      <body className="site min-h-full flex flex-col bg-kagit font-sans text-murekkep">
         {children}
       </body>
     </html>
