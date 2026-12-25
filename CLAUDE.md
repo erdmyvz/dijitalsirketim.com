@@ -58,7 +58,7 @@ Güncel görev listesi: [TASKS.md](TASKS.md) · Verilmiş kararlar: [KARARLAR.md
 |---|---|
 | `/` | Tek sayfa: Hero → İki kitle → 4 Ajan → 5 Modül → 6 Başlıklı Program → Durum (yol haritası) → Görüşme formu → SSS |
 | `/api/gorusme` | Görüşme formunu Supabase `gorusme_talepleri` tablosuna yazar |
-| `/referanslar` | Yapılan çalışmalar; durum ve rakamlar panelden yayınlanır |
+| `/referanslar` | Yapılan çalışmalar; durum ve rakamlar panelden yayınlanır (ana sayfadaki örnek iş de) |
 | `/panel` | Şirket Doktoru: yalnız Erdem'in girdiği yönetim paneli |
 | `/kvkk`, `/gizlilik` | Yasal metinler |
 

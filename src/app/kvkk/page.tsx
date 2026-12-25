@@ -22,7 +22,7 @@ export const metadata: Metadata = {
  */
 export default function KvkkSayfasi() {
   return (
-    <LegalSayfa baslik="KVKK Aydınlatma Metni" guncellemeTarihi="21 Kasım 2026">
+    <LegalSayfa baslik="KVKK Aydınlatma Metni" guncellemeTarihi="25 Aralık 2026">
       <Metin>
         Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu
         (&quot;KVKK&quot;) uyarınca, dijitalşirketim.com.tr (&quot;Site&quot;)
@@ -53,9 +53,10 @@ export default function KvkkSayfasi() {
       </Metin>
       <Liste>
         <li>
-          <strong>Görüşme talebi formu</strong>: ad soyad, telefon (zorunlu);
-          e-posta, işletme/ajans adı, hangi gruba ait olduğunuz ve yazdığınız
-          serbest metin (isteğe bağlı).
+          <strong>Görüşme talebi formları</strong>: ad soyad, telefon (zorunlu);
+          işletme adı ve ilçe, seçtiğiniz sorun, bizi nereden bulduğunuz,
+          e-posta, hangi gruba ait olduğunuz ve yazdığınız serbest metin
+          (isteğe bağlı).
         </li>
         <li>
           <strong>Teknik kayıtlar</strong>: barındırma sağlayıcısının (Vercel)
@@ -126,7 +127,7 @@ export default function KvkkSayfasi() {
         Site&apos;de reklam veya takip çerezi kullanılmaz. Ayrıntı için{" "}
         <Link
           href="/gizlilik"
-          className="text-indigo-400 underline underline-offset-2 hover:text-indigo-300"
+          className="font-medium text-cam underline underline-offset-4 hover:text-cam-koyu"
         >
           Gizlilik ve Çerez Politikası
         </Link>

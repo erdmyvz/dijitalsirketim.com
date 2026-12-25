@@ -1,12 +1,24 @@
 @import "tailwindcss";
 
-/* Dijital Şirketim — koyu tema.
-   Renk dili görsellerden geliyor: siyaha yakın zemin, ajan ve modül
-   etiketlerinde indigo, metin yazarı / müşteri temsilcisi ve vurgulu
-   sayılarda altın sarısı. Gövde metni serif, başlıklar geometrik sans. */
+/* Dijital Şirketim — iki tema.
+   Müşterinin gördüğü site açık: tahlil kâğıdı beyazı, ameliyathane
+   yeşili, kırmızı yalnızca işaret için. /sistem sayfası eski koyu
+   temada kalır (bkz. .koyu). */
 
 @theme {
-  /* Zemin ve yüzeyler */
+  /* Açık tema: müşteri sitesi */
+  --color-kagit: #ffffff;
+  --color-sis: #ecf3f0;
+  --color-hat: #c9d9d3;
+  --color-murekkep: #0c241e;
+  --color-soluk: #48605a;
+  --color-cam: #0a5c4d;
+  --color-cam-acik: #0d7562;
+  --color-cam-koyu: #06352d;
+  --color-nane: #bfe9d9;
+  --color-isaret: #b9341d;
+
+  /* Koyu tema: /sistem */
   --color-zemin: #08080a;
   --color-yuzey: #0e0e11;
   --color-yuzey-2: #141418;
@@ -22,19 +34,49 @@
 
 /* next/font değişkenlerini Tailwind'in font yardımcılarına bağlar. */
 @theme inline {
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system,
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
   --font-serif: var(--font-newsreader), ui-serif, Georgia, "Times New Roman",
     serif;
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
+  background: var(--color-kagit);
+  color: var(--color-murekkep);
+}
+
+/* /sistem sayfasının kabuğu: eski koyu tema olduğu gibi yaşar. */
+.koyu {
+  color-scheme: dark;
   background: var(--color-zemin);
   color: #f4f4f5;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Tek yazı ailesi, iki genişlik: başlık geniş, form etiketi dar. */
+.baslik {
+  font-stretch: 114%;
+  font-weight: 690;
+  letter-spacing: -0.028em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.dar {
+  font-stretch: 80%;
+}
+
+.site :focus-visible {
+  outline: 3px solid var(--color-cam-acik);
+  outline-offset: 3px;
+}
+
+.site .ters :focus-visible {
+  outline-color: var(--color-nane);
 }
 
 /* Bölüm etiketlerinin (REKLAM PERFORMANSI gibi) ortak biçimi. */

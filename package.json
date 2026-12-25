@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "temizle": "find . -name '._*' -not -path './node_modules/*' -delete",
+    "predev": "npm run temizle",
+    "prebuild": "npm run temizle",
+    "prelint": "npm run temizle",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

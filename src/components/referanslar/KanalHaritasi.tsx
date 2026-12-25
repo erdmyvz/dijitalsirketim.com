@@ -18,7 +18,7 @@ import type { Referans } from "@/data/referanslar";
  */
 
 const KUTU_EN = 300;
-const KUTU_BOY = 120;
+const KUTU_BOY = 128;
 
 /** Kutunun sol üst köşesi ve okun kutudan çıktığı nokta. */
 const KONUMLAR = [
@@ -53,12 +53,8 @@ export default function KanalHaritasi({ referans }: { referans: Referans }) {
             markerHeight="7"
             orient="auto-start-reverse"
           >
-            <path d="M0 0 L10 5 L0 10 z" fill="#6366f1" />
+            <path d="M0 0 L10 5 L0 10 z" fill="#0a5c4d" />
           </marker>
-          <radialGradient id="referans-parilti" cx="50%" cy="38%" r="70%">
-            <stop offset="0%" stopColor="#4f46e5" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#4f46e5" stopOpacity="0" />
-          </radialGradient>
         </defs>
 
         {kanallar.slice(0, KONUMLAR.length).map((kanal, i) => {
@@ -70,27 +66,25 @@ export default function KanalHaritasi({ referans }: { referans: Referans }) {
               y1={k.okdan[1]}
               x2={k.oka[0]}
               y2={k.oka[1]}
-              stroke="#6366f1"
+              stroke="#0a5c4d"
               strokeWidth="2"
               markerEnd="url(#referans-ok)"
             />
           );
         })}
-
-        <circle cx="580" cy="320" r="146" fill="url(#referans-parilti)" />
         <circle
           cx="580"
           cy="320"
           r="92"
-          fill="var(--color-yuzey-2)"
-          stroke="#6366f1"
+          fill="#0a5c4d"
+          stroke="#0a5c4d"
           strokeWidth="2"
         />
         <text
           x="580"
           y="300"
           textAnchor="middle"
-          fill="#a5b4fc"
+          fill="#bfe9d9"
           fontSize="10.5"
           fontWeight="600"
           letterSpacing="2"
@@ -121,7 +115,7 @@ export default function KanalHaritasi({ referans }: { referans: Referans }) {
           x="580"
           y="367"
           textAnchor="middle"
-          fill="#71717a"
+          fill="#bfe9d9"
           fontSize="11"
         >
           tek vitrin, tek ses
@@ -137,13 +131,13 @@ export default function KanalHaritasi({ referans }: { referans: Referans }) {
                 width={KUTU_EN}
                 height={KUTU_BOY}
                 rx="16"
-                fill="var(--color-yuzey)"
-                stroke="#312e81"
+                fill="#ffffff"
+                stroke="#c9d9d3"
               />
               <text
                 x={k.x + 20}
                 y={k.y + 32}
-                fill="#f4f4f5"
+                fill="#0c241e"
                 fontSize="15.5"
                 fontWeight="700"
               >
@@ -152,7 +146,7 @@ export default function KanalHaritasi({ referans }: { referans: Referans }) {
               <text
                 x={k.x + 20}
                 y={k.y + 51}
-                fill="#818cf8"
+                fill="#0a5c4d"
                 fontSize="11.5"
                 fontWeight="600"
               >
@@ -163,7 +157,7 @@ export default function KanalHaritasi({ referans }: { referans: Referans }) {
                   key={madde}
                   x={k.x + 20}
                   y={k.y + 74 + j * 19}
-                  fill="#a1a1aa"
+                  fill="#48605a"
                   fontSize="12.5"
                 >
                   • {madde}
@@ -176,11 +170,11 @@ export default function KanalHaritasi({ referans }: { referans: Referans }) {
 
       {/* Mobil: aynı içerik, dikey */}
       <div className="md:hidden">
-        <div className="rounded-2xl border border-indigo-500/60 bg-yuzey-2 p-5 text-center">
-          <p className="etiket text-indigo-300">Marka</p>
+        <div className="rounded-xl border border-cam bg-sis p-5 text-center">
+          <p className="text-[15px] text-soluk">Marka</p>
           <p className="mt-2 text-lg font-bold">{referans.isletme}</p>
-          <p className="mt-1 text-sm text-zinc-500">tek vitrin, tek ses</p>
-          <p className="mt-3 text-sm text-zinc-400">
+          <p className="mt-1 text-[16px] text-soluk">tek vitrin, tek ses</p>
+          <p className="mt-3 text-[16px] text-soluk">
             Aşağıdaki kanalların hepsi buraya yönleniyor.
           </p>
         </div>
@@ -189,15 +183,15 @@ export default function KanalHaritasi({ referans }: { referans: Referans }) {
           {kanallar.map((kanal) => (
             <li
               key={kanal.id}
-              className="rounded-2xl border border-indigo-900/70 bg-yuzey p-5"
+              className="rounded-xl border border-hat bg-kagit p-5"
             >
               <h4 className="font-semibold tracking-[-0.01em]">{kanal.ad}</h4>
-              <p className="mt-1 text-[13px] font-medium text-indigo-400">
+              <p className="mt-1 text-[15px] font-medium text-cam">
                 {kanal.alt}
               </p>
               <ul className="mt-3 grid gap-1.5">
                 {kanal.maddeler.map((madde) => (
-                  <li key={madde} className="text-sm leading-relaxed text-zinc-400">
+                  <li key={madde} className="text-[16px] leading-relaxed text-soluk">
                     • {madde}
                   </li>
                 ))}

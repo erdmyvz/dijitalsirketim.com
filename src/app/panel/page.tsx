@@ -61,7 +61,7 @@ export default async function PanelSayfasi() {
         })}
       </ul>
 
-      <Kart baslik="Referanslar sayfası">
+      <Kart baslik="Referanslar ve ana sayfa">
         <p className="mb-4 text-sm text-zinc-400">
           {guncel
             ? "Yayındaki sayfa kayıtlarla aynı."

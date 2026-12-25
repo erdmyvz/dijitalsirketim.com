@@ -520,3 +520,27 @@ kendiliğinden çıkmaz; "Referansları güncelle" düğmesi gerekir. Tek
 istisna geri alınan izin: o hemen uygulanır. Bu karar, aynı günkü
 "kopyalama yayınlamaz, yayın commit ve push ile olur" maddesinin
 yerini alır.
+
+## 2026-12-25 · Ana sayfa artık işletme sahibine konuşuyor
+
+21 Kasım'da sökülen işletme teşhisi, hizmet olarak geri döndü; bu kez
+yazılım değil, Erdem'in yaptığı iş anlatılıyor: ön görüşme, teşhis,
+uygulama, ölçüm. Ana mesaj "Reklamdan önce teşhis". "Şirket Doktoru"
+adı marka olarak kullanılmaz: aynı adı kullanan başkaları var.
+
+Pazarlamacılara dönük eski ana sayfa silinmedi, `/sistem` adresine
+taşındı ve koyu temasıyla duruyor. İki kitle tek sayfada
+karıştırılmıyor. Fiyat ve ödeme yine yok, tek çağrı görüşme formu.
+
+## 2026-12-25 · Ana sayfadaki sözler sözleşmeyle aynı olmak zorunda
+
+"Sözleşmede yazan dört söz" bölümü `3 Sözleşmeler` klasöründeki hizmet
+sözleşmesinden geliyor (başlangıç sayısı, hesap sahipliği, 15 gün
+önceden bildirimle çıkış, yaramayan işin de yazılması). Birinde
+değişen madde ötekinde de değişir.
+
+## 2026-12-25 · Bu kopya SSD'de, `yeni-site` dalında
+
+exFAT diskte macOS her dosyanın yanına `._` ile başlayan bir dosya
+bırakıyor; bunlar derlemeyi ve lint'i bozuyor. `temizle` adımı `dev`,
+`build` ve `lint` öncesinde kendiliğinden çalışır.

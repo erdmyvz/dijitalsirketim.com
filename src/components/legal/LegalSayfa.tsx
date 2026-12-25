@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
-import Footer from "@/components/Footer";
+import AltBilgi from "@/components/site/AltBilgi";
+import UstBar from "@/components/site/UstBar";
 
 /**
- * KVKK ve Gizlilik sayfalarının ortak kabuğu: sade üst bar (markaya
- * dönüş), başlık + güncelleme tarihi, okunaklı düz metin tipografisi ve
- * site geneli footer. Site koyu temalı olduğu için bu sayfalar da koyu.
+ * KVKK ve Gizlilik sayfalarının ortak kabuğu: site üst barı, başlık +
+ * güncelleme tarihi, okunaklı düz metin ve site alt bilgisi.
  */
 export default function LegalSayfa({
   baslik,
@@ -17,39 +16,28 @@ export default function LegalSayfa({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-zemin">
-      <header className="border-b border-cizgi">
-        <div className="mx-auto flex max-w-2xl items-center px-5 py-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500 text-[13px] font-bold text-white">
-              D
-            </span>
-            <span className="text-[15px] font-semibold tracking-[-0.01em] text-zinc-100">
-              Dijital Şirketim
-            </span>
-          </Link>
-        </div>
-      </header>
+    <div className="flex min-h-screen flex-col">
+      <UstBar />
 
       <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-12 sm:px-6 sm:py-16">
-        <h1 className="text-2xl font-bold tracking-[-0.025em] text-zinc-100 sm:text-3xl">
+        <h1 className="baslik text-3xl sm:text-4xl">
           {baslik}
         </h1>
-        <p className="mt-2 text-sm text-zinc-500">
+        <p className="mt-2 text-sm text-soluk">
           Son güncelleme: {guncellemeTarihi}
         </p>
 
         <div className="mt-8">{children}</div>
       </main>
 
-      <Footer />
+      <AltBilgi />
     </div>
   );
 }
 
 export function Bolum({ children }: { children: ReactNode }) {
   return (
-    <h2 className="mt-10 text-lg font-semibold tracking-[-0.015em] text-zinc-100 first:mt-0">
+    <h2 className="mt-10 text-lg font-semibold tracking-[-0.015em] first:mt-0">
       {children}
     </h2>
   );
@@ -57,7 +45,7 @@ export function Bolum({ children }: { children: ReactNode }) {
 
 export function Metin({ children }: { children: ReactNode }) {
   return (
-    <p className="mt-3 font-serif text-[15px] leading-relaxed text-zinc-400">
+    <p className="mt-3 text-[17px] leading-relaxed">
       {children}
     </p>
   );
@@ -65,7 +53,7 @@ export function Metin({ children }: { children: ReactNode }) {
 
 export function Liste({ children }: { children: ReactNode }) {
   return (
-    <ul className="mt-3 list-disc space-y-1.5 pl-5 font-serif text-[15px] leading-relaxed text-zinc-400 marker:text-zinc-600">
+    <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[17px] leading-relaxed marker:text-soluk">
       {children}
     </ul>
   );
@@ -79,7 +67,7 @@ export function Baglanti({
   children: ReactNode;
 }) {
   return (
-    <a href={href} className="text-indigo-400 underline underline-offset-2 hover:text-indigo-300">
+    <a href={href} className="font-medium text-cam underline underline-offset-4 hover:text-cam-koyu">
       {children}
     </a>
   );
