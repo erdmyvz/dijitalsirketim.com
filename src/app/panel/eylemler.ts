@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
+  basvuruIsaretle,
   dersKaydet,
   firmaKaydet,
   islerKaydet,
@@ -219,6 +220,18 @@ export async function izinYaz(
       return { tamam: "Yazıldı. Referanslar sayfası da güncellendi." };
     }
     return { tamam: "Yazıldı. Yayına çıkması için Referanslar'ı güncelle." };
+  });
+  if (s.tamam) revalidatePath("/panel", "layout");
+  return s;
+}
+
+export async function basvuruYaz(
+  _: FormDurumu,
+  form: FormData,
+): Promise<FormDurumu> {
+  const s = await dene(async () => {
+    await basvuruIsaretle(al(form, "id", 40), form.get("donuldu") === "evet");
+    return { tamam: "Yazıldı." };
   });
   if (s.tamam) revalidatePath("/panel", "layout");
   return s;

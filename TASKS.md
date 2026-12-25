@@ -95,6 +95,12 @@ Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 
 ## Tamamlananlar
 
+### 2026-12-25 · Başvurular panelde
+Siteden gelen görüşme talepleri `/panel` ana ekranında, en üstte:
+ad, işletme, belirti, tıklanınca arayan telefon ve "Arandı" düğmesi
+(`donuldu` sütunu). Şema değişmedi. Yeni talep için bildirim yok,
+Erdem panele girince görüyor.
+
 ### 2026-12-25 · Şirket Doktoru paneli (`/panel`)
 
 Yalnız Erdem'in girdiği iş takip ekranı: firmalar, sıradaki adım,

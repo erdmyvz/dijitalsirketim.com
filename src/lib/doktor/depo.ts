@@ -21,7 +21,23 @@ import {
  * PANEL_YEREL_DOSYA. Üretimde bu değişken yok sayılır.
  */
 
-type Kayit = Omit<Veri, "bugun"> & { vitrin: Vitrin | null };
+type Kayit = Omit<Veri, "bugun"> & {
+  vitrin: Vitrin | null;
+  basvurular?: Basvuru[];
+};
+
+/** Sitedeki görüşme formunun satırı (bkz. supabase/schema.sql). */
+export type Basvuru = {
+  id: string;
+  created_at: string;
+  ad_soyad: string;
+  telefon: string;
+  eposta: string | null;
+  isletme: string | null;
+  mesaj: string | null;
+  referans_kodu: string | null;
+  donuldu: boolean;
+};
 
 const yerelDosya = () =>
   process.env.NODE_ENV === "production"
@@ -202,6 +218,49 @@ export async function dersKaydet(d: Ders) {
   denetle(
     await istemci().from("sd_dersler").insert({ id: d.id, veri: d }),
     "ders yazma",
+  );
+}
+
+/** Aranmayı bekleyen bütün başvurular ve aranmış son 20'si; yeni önce. */
+export async function basvurulariOku() {
+  const dosya = yerelDosya();
+  if (dosya) {
+    const hepsi = (await yerelOku(dosya)).basvurular ?? [];
+    return {
+      bekleyen: hepsi.filter((b) => !b.donuldu),
+      aranan: hepsi.filter((b) => b.donuldu),
+    };
+  }
+  const db = istemci();
+  const sorgu = (donuldu: boolean) =>
+    db
+      .from("gorusme_talepleri")
+      .select(
+        "id, created_at, ad_soyad, telefon, eposta, isletme, mesaj, referans_kodu, donuldu",
+      )
+      .eq("donuldu", donuldu)
+      .order("created_at", { ascending: false });
+  const [bekleyen, aranan] = await Promise.all([
+    sorgu(false),
+    sorgu(true).limit(20),
+  ]);
+  return {
+    bekleyen: (denetle(bekleyen, "başvuru okuma") ?? []) as Basvuru[],
+    aranan: (denetle(aranan, "başvuru okuma") ?? []) as Basvuru[],
+  };
+}
+
+export async function basvuruIsaretle(id: string, donuldu: boolean) {
+  const dosya = yerelDosya();
+  if (dosya) {
+    return yerelDegistir(dosya, (k) => {
+      const b = k.basvurular?.find((x) => x.id === id);
+      if (b) b.donuldu = donuldu;
+    });
+  }
+  denetle(
+    await istemci().from("gorusme_talepleri").update({ donuldu }).eq("id", id),
+    "başvuru yazma",
   );
 }
 

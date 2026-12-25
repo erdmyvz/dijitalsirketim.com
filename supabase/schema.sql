@@ -29,8 +29,8 @@ comment on table public.gorusme_talepleri is
 -- Satır bazlı güvenlik açık ve HİÇBİR politika tanımlı değil.
 -- Sonuç: anon ve authenticated roller bu tabloyu ne okuyabilir ne
 -- yazabilir. Yazma işlemi yalnızca sunucudaki servis rolü anahtarıyla
--- yapılır (RLS'i atlar), okuma ise şimdilik yalnızca Supabase panelinden.
--- Yönetim ekranı eklendiğinde buraya admin okuma politikası gelecek.
+-- yapılır (RLS'i atlar). Okuma da aynı anahtarla, yalnızca oturumu
+-- doğrulanmış /panel ekranından; bu yüzden okuma politikası gerekmez.
 alter table public.gorusme_talepleri enable row level security;
 
 -- Yeni talepler önce görünsün.

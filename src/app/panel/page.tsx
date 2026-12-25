@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import Link from "next/link";
+import Basvurular from "@/components/panel/Basvurular";
 import Form from "@/components/panel/Form";
 import {
   ALAN,
@@ -8,15 +9,19 @@ import {
   Ust,
   tarihYaz,
 } from "@/components/panel/parcalar";
-import { veriOku, vitrinOku } from "@/lib/doktor/depo";
+import { basvurulariOku, veriOku, vitrinOku } from "@/lib/doktor/depo";
 import { evreBul, siradaki, vitrin } from "@/lib/doktor/kurallar";
 import { oturumZorunlu } from "@/lib/doktor/oturum";
 import { firmaAc, vitrinYayinla } from "./eylemler";
 
-/** Firmalar ve her birinin bugün atılacak tek adımı. */
+/** Aranacak başvurular, firmalar ve her birinin bugün atılacak tek adımı. */
 export default async function PanelSayfasi() {
   await oturumZorunlu();
-  const [v, yayinda] = await Promise.all([veriOku(), vitrinOku()]);
+  const [v, yayinda, basvurular] = await Promise.all([
+    veriOku(),
+    vitrinOku(),
+    basvurulariOku(),
+  ]);
 
   // Tarih her gün değişir; içerik değişmediyse sayfa güncel sayılır.
   // Metin karşılaştırması yetmez: jsonb alan sırasını korumaz.
@@ -29,6 +34,8 @@ export default async function PanelSayfasi() {
   return (
     <>
       <Ust baslik="Firmalar" alt={tarihYaz(v.bugun)} />
+
+      <Basvurular {...basvurular} />
 
       <ul className="space-y-3">
         {v.firmalar.map((f) => {
