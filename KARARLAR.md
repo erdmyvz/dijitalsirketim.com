@@ -499,3 +499,24 @@ hatırlamaya değil koda bağlı.
 
 Site SSD'ye bağlanmıyor; veri dosyası repoya kopyalanıyor. Kopyalama
 yayınlamaz, yayın yine commit ve push ile olur.
+
+## 2026-12-25 · Şirket Doktoru siteye yönetim paneli olarak döndü
+
+21 Kasım'da kaldırılan herkese açık check-up geri gelmedi. `/panel`
+yalnız Erdem'in girdiği bir iş takip ekranı: firmalar, sıradaki tek
+adım, teşhis, ölçüm, iş. Üyelik, fiyat, ödeme yok.
+
+**Tek şifre, üyelik yok.** Kullanıcı bir kişi olduğu için Supabase Auth
+kurulmadı; `epcmerkezim` başka bir ürünün kullanıcılarını barındırıyor.
+Şifrenin yalnız özeti ortam değişkeninde durur, çerez onunla imzalanır:
+şifre değişince bütün oturumlar kapanır.
+
+**Kayıtlar depoya girmez.** Depo herkese açık. Müşteri kaydı da çözüm
+bankası da `epcmerkezim` içindeki `sd_` tablolarında; dışarıya kapalı,
+silme yetkisi sunucuda bile yok.
+
+**Kayıt yayın değildir.** Panelde yazılan bir iş Referanslar sayfasına
+kendiliğinden çıkmaz; "Referansları güncelle" düğmesi gerekir. Tek
+istisna geri alınan izin: o hemen uygulanır. Bu karar, aynı günkü
+"kopyalama yayınlamaz, yayın commit ve push ile olur" maddesinin
+yerini alır.

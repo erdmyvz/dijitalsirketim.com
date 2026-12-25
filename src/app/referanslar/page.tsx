@@ -18,10 +18,15 @@ export const metadata: Metadata = {
  * Referans sayfası. Bugün tek kayıt var; REFERANSLAR dizisine yenisi
  * eklendiğinde sayfa kendiliğinden büyür.
  *
- * Anlatı `referanslar.ts`'ten, durum ve rakamlar `vitrin.json`'dan
- * gelir. Rakam elle yazılmaz: izin ve ölçüm süzgeci Büyüyen Sistem'de
+ * Anlatı `referanslar.ts`'ten, durum ve rakamlar panelden gelir. Rakam
+ * elle yazılmaz: izin ve ölçüm süzgeci `lib/doktor/kurallar.ts`'te
  * (bkz. src/data/vitrin.ts).
  */
+
+// Panel yayınlayınca sayfa hemen yenilenir; bu süre yalnızca o sırada
+// veritabanına ulaşılamadıysa devreye giren emniyet payıdır.
+export const revalidate = 3600;
+
 export default function ReferanslarSayfasi() {
   return (
     <>

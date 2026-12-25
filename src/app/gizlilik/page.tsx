@@ -23,11 +23,11 @@ export default function GizlilikSayfasi() {
   return (
     <LegalSayfa
       baslik="Gizlilik ve Çerez Politikası"
-      guncellemeTarihi="21 Kasım 2026"
+      guncellemeTarihi="25 Aralık 2026"
     >
       <Metin>
-        Kısa cevap: Site&apos;de üyelik yok, çerez yok, takip yok. Tek veri
-        kaynağı, kendi isteğinizle doldurduğunuz görüşme formu.
+        Kısa cevap: Ziyaretçi için üyelik yok, çerez yok, takip yok. Tek
+        veri kaynağı, kendi isteğinizle doldurduğunuz görüşme formu.
       </Metin>
 
       <Bolum>Ne topluyoruz?</Bolum>
@@ -49,10 +49,16 @@ export default function GizlilikSayfasi() {
 
       <Bolum>Çerez kullanıyor muyuz?</Bolum>
       <Metin>
-        <strong>Hayır.</strong> Site hiçbir çerez yazmıyor: ne reklam, ne
-        analiz, ne oturum çerezi. Google Analytics, Meta Pixel ya da benzeri
-        bir takip aracı da yok. Bu yüzden sayfada çerez onay şeridi de
-        görmüyorsunuz — onaylanacak bir şey yok.
+        <strong>Ziyaretçiler için hayır.</strong> Gezdiğiniz sayfalar hiçbir
+        çerez yazmıyor: ne reklam ne analiz. Google Analytics, Meta Pixel ya
+        da benzeri bir takip aracı da yok. Bu yüzden sayfada çerez onay
+        şeridi de görmüyorsunuz: onaylanacak bir şey yok.
+      </Metin>
+      <Metin>
+        Tek istisna, yalnızca site sahibinin girebildiği yönetim paneli.
+        Orada şifreyle girildiğinde oturumu açık tutan, 30 gün süreli bir
+        çerez yazılır. Bu çerez yalnızca panel adresinde çalışır; siteyi
+        gezen kimseye yazılmaz.
       </Metin>
       <Metin>
         İleride bir ölçümleme aracı eklenirse bu sayfa güncellenir ve

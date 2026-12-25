@@ -58,6 +58,8 @@ Güncel görev listesi: [TASKS.md](TASKS.md) · Verilmiş kararlar: [KARARLAR.md
 |---|---|
 | `/` | Tek sayfa: Hero → İki kitle → 4 Ajan → 5 Modül → 6 Başlıklı Program → Durum (yol haritası) → Görüşme formu → SSS |
 | `/api/gorusme` | Görüşme formunu Supabase `gorusme_talepleri` tablosuna yazar |
+| `/referanslar` | Yapılan çalışmalar; durum ve rakamlar panelden yayınlanır |
+| `/panel` | Şirket Doktoru: yalnız Erdem'in girdiği yönetim paneli |
 | `/kvkk`, `/gizlilik` | Yasal metinler |
 
 ## Mimari notları
@@ -80,8 +82,19 @@ Güncel görev listesi: [TASKS.md](TASKS.md) · Verilmiş kararlar: [KARARLAR.md
 - **Form asla kırılmaz**: Supabase yapılandırılmamışsa talep sunucu
   günlüğüne yazılır ve yine başarı döner. Yazma hatası olursa ziyaretçi
   WhatsApp'a yönlendirilir, kayıt yine günlüğe düşer.
-- **Çerez yok.** Oturum, analiz, takip — hiçbiri. Bu yüzden onay şeridi
-  de yok. Ölçümleme eklenirse `/gizlilik` güncellenip şerit geri gelmeli.
+- **Ziyaretçiye çerez yok.** Analiz, takip — hiçbiri. Bu yüzden onay
+  şeridi de yok. Tek çerez panelin oturumu; `path=/panel` olduğu için
+  sitenin geri kalanına gitmez. Ölçümleme eklenirse `/gizlilik`
+  güncellenip şerit geri gelmeli.
+- **Panelin kararları tek dosyada**:
+  [src/lib/doktor/kurallar.ts](src/lib/doktor/kurallar.ts). Saf işlevler;
+  testi `npm test`. SSD'deki `Sistem/araclar/sistem.py` ile aynı kurallar:
+  biri değişirse öteki de değişir.
+- **Her panel sayfası ve eylemi `oturumZorunlu()` ile başlar.** Düzen
+  dosyasındaki denetim yetmez; eylemler doğrudan çağrılabilir.
+- **Bu depo herkese açık.** Müşteri kaydı ve çözüm bankası depoya girmez,
+  yalnızca `sd_` tablolarında durur
+  ([supabase/sirket-doktoru.sql](supabase/sirket-doktoru.sql)).
 
 ## Arşiv
 
@@ -99,6 +112,8 @@ Güncel görev listesi: [TASKS.md](TASKS.md) · Verilmiş kararlar: [KARARLAR.md
 - `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` — görüşme
   taleplerinin yazıldığı veritabanı. **İkisi de boşsa site yine
   çalışır**; talep günlüğe yazılır.
+- `PANEL_SIFRE_OZETI` — panel şifresinin özeti (`npm run panel-sifre`).
+  Boşsa panel kapalıdır.
 
 ## Sürüm sayacı
 

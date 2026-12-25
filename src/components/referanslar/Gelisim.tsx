@@ -2,7 +2,7 @@ import Reveal from "@/components/Reveal";
 import { vitrinFirmasi, type VitrinSonuc } from "@/data/vitrin";
 
 /**
- * "Ne yaptık, ne değişti, sırada ne var." Veri Büyüyen Sistem'den gelir
+ * "Ne yaptık, ne değişti, sırada ne var." Veri panelden gelir
  * (bkz. src/data/vitrin.ts); burada metin ya da rakam yazılmaz.
  *
  * Kontrol günü yerine ay gösteriliyor: gün bir hafta kayınca sayfa
@@ -48,8 +48,8 @@ function Sonuc({ s }: { s: VitrinSonuc }) {
   );
 }
 
-export default function Gelisim({ id }: { id: string }) {
-  const firma = vitrinFirmasi(id);
+export default async function Gelisim({ id }: { id: string }) {
+  const firma = await vitrinFirmasi(id);
   if (!firma) return null;
 
   const kart = "h-full rounded-2xl border bg-yuzey p-5 sm:p-6";
