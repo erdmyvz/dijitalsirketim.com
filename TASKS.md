@@ -48,12 +48,12 @@ doğrudan ödeme alınmaz. Tek çağrı görüşme formu.
 
 ## Sıradaki Görev
 
-### 1. `sistem.py`'yi panelin kayıtlarına bağlamak
+### 1. Günlük düzeni panele bağlamak
 
-Panel yayında, asıl kayıt artık `epcmerkezim` içindeki `sd_`
-tablolarında. SSD'deki `sistem.py` ve ajanlar ise 25 Aralık 2026
-tarihli eski kopyayı okuyor. Bağlanana kadar yeni kayıt yalnız panelden
-girilir.
+Kapı yayında. SSD'de `python3 araclar/esitle.py bagla` adresi verir,
+Erdem panelde kodu görüp "Kod aynı, bağla" der, ardından
+`esitle.py gonder` bilgi deposunu yollar. O ana kadar Öğren bölümü
+"Harita hazırlanıyor" der.
 
 ### 2. Erdem'in yapması gerekenler (kod değil)
 
@@ -94,6 +94,18 @@ Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 ---
 
 ## Tamamlananlar
+
+### 2026-12-25 · Panel yenilendi: Öğren, güven basamakları, günlük düzen
+
+- **Görünüm:** Hangi firma nerede, sıradaki tek adım ne; harita gibi.
+- **Öğren (`/panel/ogren`):** Bütün resimden tek konuya inen şekilli
+  harita, günde 3 kart, "Merak ettiğini sor".
+- **Güven basamakları:** Yedi basamak; para altıncıda. Basamağı
+  gelmeyen soru kilitli görünür.
+- **Günlük düzen:** Bilgisayardaki sabah çalışması kayıtları
+  `/api/sistem` kapısından okur, bilgi kartı ve taslak bırakır. Taslağı
+  Erdem onaylar; hiçbir şey kendiliğinden yayınlanmaz ya da gönderilmez.
+- Firmanın dili ve kuralları panelden düzenleniyor.
 
 ### 2026-12-25 · Başvurular panelde
 Siteden gelen görüşme talepleri `/panel` ana ekranında, en üstte:

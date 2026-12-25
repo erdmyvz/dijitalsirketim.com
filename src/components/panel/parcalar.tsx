@@ -5,7 +5,7 @@ import type { Sonuc } from "@/lib/doktor/kurallar";
 /** Panel ekranlarının küçük ortak parçaları. */
 
 export const ALAN =
-  "w-full min-h-11 rounded-xl border border-cizgi bg-zemin px-4 py-2.5 text-base text-zinc-100 placeholder:text-zinc-600 outline-none transition-colors focus:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500/30";
+  "w-full min-h-11 rounded-xl border border-hat bg-kagit px-4 py-2.5 text-base text-murekkep placeholder:text-soluk/60 outline-none transition-colors focus:border-gece-acik focus-visible:ring-2 focus-visible:ring-gece-acik/20";
 
 const tarihBicimi = new Intl.DateTimeFormat("tr-TR", {
   day: "numeric",
@@ -32,23 +32,17 @@ export const GUVEN_ADI = {
 
 export function Kart({
   baslik,
-  vurgulu = false,
+  id,
   children,
 }: {
   baslik?: string;
-  vurgulu?: boolean;
+  id?: string;
   children: ReactNode;
 }) {
   return (
-    <section
-      className={`rounded-2xl border p-5 sm:p-6 ${
-        vurgulu ? "border-altin/50 bg-altin/[0.06]" : "border-cizgi bg-yuzey"
-      }`}
-    >
+    <section id={id} className="scroll-mt-20 rounded-3xl bg-kagit p-5 sm:p-7">
       {baslik && (
-        <h2
-          className={`mb-4 font-semibold ${vurgulu ? "text-altin" : "text-zinc-300"}`}
-        >
+        <h2 className="mb-4 text-xl font-semibold tracking-[-0.02em]">
           {baslik}
         </h2>
       )}
@@ -68,12 +62,10 @@ export function Satir({
 }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-medium text-zinc-300">
-        {etiket}
-      </span>
+      <span className="mb-1.5 block text-sm font-medium">{etiket}</span>
       {children}
       {ipucu && (
-        <span className="mt-1.5 block text-sm text-zinc-400">{ipucu}</span>
+        <span className="mt-1.5 block text-sm text-soluk">{ipucu}</span>
       )}
     </label>
   );
@@ -94,7 +86,7 @@ export function Secenekler({
       {secenekler.map(([deger, etiket]) => (
         <label
           key={deger}
-          className="flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-xl border border-cizgi px-3 text-sm text-zinc-300 has-checked:border-indigo-500 has-checked:bg-indigo-500/15 has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-indigo-500/50"
+          className="flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-xl border border-hat bg-kagit px-3 text-sm has-checked:border-gece has-checked:bg-gece has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-gece-acik/40"
         >
           <input
             type="radio"
@@ -111,11 +103,31 @@ export function Secenekler({
   );
 }
 
+/** Açılır satırın oku; `group` sınıflı <details> içinde döner. */
+export function Ok() {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      className="size-3 flex-none transition-transform group-open:rotate-180"
+      aria-hidden="true"
+    >
+      <path
+        d="m2.5 4.5 3.5 3.5 3.5-3.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function Dugme(props: ComponentProps<typeof Link>) {
   return (
     <Link
       {...props}
-      className="inline-flex min-h-11 items-center justify-center rounded-full border border-cizgi px-5 text-sm font-semibold text-zinc-200 transition-colors hover:border-zinc-500"
+      className="inline-flex min-h-11 items-center justify-center rounded-full border border-hat px-5 text-sm font-semibold transition-colors hover:border-soluk"
     />
   );
 }
@@ -134,15 +146,15 @@ export function Ust({
       {geri && (
         <Link
           href={geri.href}
-          className="inline-flex min-h-11 items-center text-sm text-zinc-400 hover:text-zinc-100"
+          className="inline-flex min-h-11 items-center text-sm text-soluk hover:text-murekkep"
         >
           ← {geri.etiket}
         </Link>
       )}
-      <h1 className="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+      <h1 className="break-words text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
         {baslik}
       </h1>
-      {alt && <p className="mt-1.5 text-zinc-400">{alt}</p>}
+      {alt && <p className="mt-1.5 text-soluk">{alt}</p>}
     </div>
   );
 }

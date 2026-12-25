@@ -30,7 +30,7 @@ export default async function OlcumSayfasi({
   );
 
   return (
-    <>
+    <div className="mx-auto max-w-2xl space-y-5">
       <Ust
         geri={{ href: `/panel/${fid}`, etiket: f.ad }}
         baslik="Ölçüm yaz"
@@ -58,7 +58,7 @@ export default async function OlcumSayfasi({
             />
           </Satir>
           <fieldset>
-            <legend className="mb-1.5 text-sm font-medium text-zinc-300">
+            <legend className="mb-1.5 text-sm font-medium">
               Nereden biliyorsun?
             </legend>
             <Secenekler
@@ -91,6 +91,6 @@ export default async function OlcumSayfasi({
           </Satir>
         </Form>
       </Kart>
-    </>
+    </div>
   );
 }

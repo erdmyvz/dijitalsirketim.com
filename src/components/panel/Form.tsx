@@ -37,16 +37,16 @@ export default function Form({
           disabled={bekliyor}
           className={`min-h-11 rounded-full px-5 text-sm font-semibold transition-colors disabled:opacity-50 ${
             sade
-              ? "border border-cizgi text-zinc-200 hover:border-zinc-500"
-              : "bg-indigo-500 text-white hover:bg-indigo-400"
+              ? "border border-hat hover:border-soluk"
+              : "bg-gece text-white hover:bg-gece-acik"
           }`}
         >
           {bekliyor ? "Yazılıyor…" : dugme}
         </button>
         <p role="status" className="text-sm">
-          {durum.hata && <span className="text-red-400">{durum.hata}</span>}
+          {durum.hata && <span className="text-hata">{durum.hata}</span>}
           {durum.tamam && (
-            <span className="text-emerald-400">{durum.tamam}</span>
+            <span className="font-medium text-gece-acik">{durum.tamam}</span>
           )}
         </p>
       </div>

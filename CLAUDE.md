@@ -59,7 +59,9 @@ Güncel görev listesi: [TASKS.md](TASKS.md) · Verilmiş kararlar: [KARARLAR.md
 | `/` | Tek sayfa: Hero → İki kitle → 4 Ajan → 5 Modül → 6 Başlıklı Program → Durum (yol haritası) → Görüşme formu → SSS |
 | `/api/gorusme` | Görüşme formunu Supabase `gorusme_talepleri` tablosuna yazar |
 | `/referanslar` | Yapılan çalışmalar; durum ve rakamlar panelden yayınlanır |
-| `/panel` | Şirket Doktoru: yalnız Erdem'in girdiği yönetim paneli |
+| `/panel` | Yalnız Erdem'in girdiği yönetim paneli |
+| `/panel/ogren` | Erdem'in kendini eğittiği harita; metni veritabanından gelir |
+| `/api/sistem` | Günlük çalışmanın dar kapısı; anahtarla açılır, bkz. KARARLAR.md |
 | `/kvkk`, `/gizlilik` | Yasal metinler |
 
 ## Mimari notları
@@ -92,6 +94,10 @@ Güncel görev listesi: [TASKS.md](TASKS.md) · Verilmiş kararlar: [KARARLAR.md
   biri değişirse öteki de değişir.
 - **Her panel sayfası ve eylemi `oturumZorunlu()` ile başlar.** Düzen
   dosyasındaki denetim yetmez; eylemler doğrudan çağrılabilir.
+- **Her kaydın tek sahibi var.** Firma, ölçüm, iş, ders ve kararları
+  panel yazar; bilgi deposunu, kartları ve taslakları SSD'deki `Sistem`
+  klasörü. `/api/sistem` bu ayrımı zorlar; yeni satır eklenirse sahibi
+  de seçilir.
 - **Bu depo herkese açık.** Müşteri kaydı ve çözüm bankası depoya girmez,
   yalnızca `sd_` tablolarında durur
   ([supabase/sirket-doktoru.sql](supabase/sirket-doktoru.sql)).

@@ -15,7 +15,7 @@ export default async function IsSayfasi({
   if (!f) notFound();
 
   return (
-    <>
+    <div className="mx-auto max-w-2xl space-y-5">
       <Ust
         geri={{ href: `/panel/${fid}`, etiket: f.ad }}
         baslik="İş aç"
@@ -84,6 +84,6 @@ export default async function IsSayfasi({
           </Satir>
         </Form>
       </Kart>
-    </>
+    </div>
   );
 }

@@ -561,3 +561,19 @@ değişen madde ötekinde de değişir.
 exFAT diskte macOS her dosyanın yanına `._` ile başlayan bir dosya
 bırakıyor; bunlar derlemeyi ve lint'i bozuyor. `temizle` adımı `dev`,
 `build` ve `lint` öncesinde kendiliğinden çalışır.
+
+## 2026-12-25 · Site kontrol yeri, iş arka planda
+
+Erdem kendi kendini yöneten bir düzen istedi, ücretli API istemedi.
+Yapay zekâ bu yüzden sitede değil, Erdem'in bilgisayarındaki zamanlanmış
+görevde çalışır; site yalnız sonucu gösterir ve karar düğmelerini taşır.
+
+**Veritabanı anahtarı bilgisayara verilmedi.** O anahtar aynı
+veritabanındaki başka ürünü de açıyor. Yerine `/api/sistem` kondu:
+firma kayıtlarını okur, yalnız bilgi deposunu yazar, başvuruları hiç
+göstermez. Bilgisayar anahtarını kendi üretir; sitede yalnız özeti
+durur ve Erdem panelde onaylamadan geçerli olmaz.
+
+**Para en son sorulur.** Kimse ilk görüşmede kazancını söylemek
+istemiyor. Güven yedi basamağa bölündü, para altıncıda ve rakamsız.
+Doğum evresindeki nakit kontrolü bu yüzden sona alındı.

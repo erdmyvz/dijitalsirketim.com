@@ -2,9 +2,9 @@ import "server-only";
 import { readFile, writeFile } from "node:fs/promises";
 import { cache } from "react";
 import { createAdminClient } from "@/lib/supabase/admin";
+import type { Depo } from "./ogren";
 import {
   KuralHatasi,
-  type Bilgi,
   type Ders,
   type Firma,
   type Is,
@@ -21,9 +21,13 @@ import {
  * PANEL_YEREL_DOSYA. Üretimde bu değişken yok sayılır.
  */
 
-type Kayit = Omit<Veri, "bugun"> & {
+/** `bilgi` satırlarının tamamıyla birlikte okunan kayıt. */
+export type PanelVeri = Veri & { bilgi: Depo };
+
+type Kayit = Omit<PanelVeri, "bugun"> & {
   vitrin: Vitrin | null;
   basvurular?: Basvuru[];
+  baglanti?: Baglanti;
 };
 
 /** Sitedeki görüşme formunun satırı (bkz. supabase/schema.sql). */
@@ -58,7 +62,9 @@ function istemci() {
   return (
     createAdminClient() ??
     (() => {
-      throw new KuralHatasi("Veritabanı ayarları eksik. Panel kayıt okuyamıyor.");
+      throw new KuralHatasi(
+        "Veritabanı ayarları eksik. Panel kayıt okuyamıyor.",
+      );
     })()
   );
 }
@@ -70,7 +76,9 @@ function denetle<T>(
 ): T {
   if (sonuc.error) {
     console.error(`Panel, ${ne}:`, sonuc.error.message);
-    throw new KuralHatasi(`Veritabanına ulaşılamadı (${ne}). Birazdan yeniden dene.`);
+    throw new KuralHatasi(
+      `Veritabanına ulaşılamadı (${ne}). Birazdan yeniden dene.`,
+    );
   }
   return sonuc.data;
 }
@@ -112,13 +120,13 @@ async function olcumleriOku(db: ReturnType<typeof istemci>) {
 }
 
 /** Bütün kayıt tek seferde okunur; veri küçük, kurallar hepsine bakar. */
-export const veriOku = cache(async (): Promise<Veri> => {
+export const veriOku = cache(async (): Promise<PanelVeri> => {
   const dosya = yerelDosya();
   if (dosya) return { ...(await yerelOku(dosya)), bugun: bugun() };
 
   const db = istemci();
   const [bilgi, firmalar, isler, olcumler, dersler] = await Promise.all([
-    db.from("sd_bilgi").select("ad, veri").neq("ad", "vitrin"),
+    db.from("sd_bilgi").select("ad, veri").not("ad", "in", "(vitrin,baglanti)"),
     db.from("sd_firmalar").select("veri").order("id"),
     db.from("sd_isler").select("firma, veri").order("id"),
     olcumleriOku(db),
@@ -126,7 +134,7 @@ export const veriOku = cache(async (): Promise<Veri> => {
   ]);
   const b = Object.fromEntries(
     (denetle(bilgi, "bilgi okuma") ?? []).map((x) => [x.ad, x.veri]),
-  ) as Bilgi;
+  ) as Depo;
   if (!b.gostergeler || !b.cozumler || !b.evreler || !b.teshis) {
     throw new KuralHatasi("Bilgi bankası boş. Kayıtlar henüz taşınmamış.");
   }
@@ -262,6 +270,47 @@ export async function basvuruIsaretle(id: string, donuldu: boolean) {
     await istemci().from("gorusme_talepleri").update({ donuldu }).eq("id", id),
     "başvuru yazma",
   );
+}
+
+/** Panelin kendi yazdığı bilgi satırları. */
+export async function bilgiKaydet(satirlar: Record<string, unknown>) {
+  const dosya = yerelDosya();
+  if (dosya) {
+    return yerelDegistir(dosya, (k) => void Object.assign(k.bilgi, satirlar));
+  }
+  denetle(
+    await istemci()
+      .from("sd_bilgi")
+      .upsert(
+        Object.entries(satirlar).map(([ad, veri]) => ({
+          ad,
+          veri,
+          guncelleme: simdi(),
+        })),
+      ),
+    "bilgi yazma",
+  );
+}
+
+/** Bağlı bilgisayarın anahtar özeti; anahtarın kendisi burada durmaz. */
+export type Baglanti = { ozet: string; tarih: string };
+
+export async function baglantiOku(): Promise<Baglanti | null> {
+  const dosya = yerelDosya();
+  if (dosya) return (await yerelOku(dosya)).baglanti ?? null;
+  const { data, error } = await istemci()
+    .from("sd_bilgi")
+    .select("veri")
+    .eq("ad", "baglanti")
+    .maybeSingle();
+  if (error) denetle({ data: null, error }, "bağlantı okuma");
+  return (data?.veri as Baglanti) ?? null;
+}
+
+export async function baglantiKaydet(veri: Baglanti) {
+  const dosya = yerelDosya();
+  if (dosya) return yerelDegistir(dosya, (k) => void (k.baglanti = veri));
+  return bilgiKaydet({ baglanti: veri });
 }
 
 /** Referanslar sayfasının okuduğu, onaylanmış son hâl. Yoksa `null`. */

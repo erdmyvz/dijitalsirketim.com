@@ -46,6 +46,7 @@ export type Cozum = {
   ad: string;
   fonksiyon: string;
   onardigi: string[];
+  belirti?: string;
   uygun_degil: string;
   adimlar: string[];
   gosterge: string;
@@ -55,7 +56,14 @@ export type Cozum = {
 export type Fonksiyon = {
   id: string;
   ad: string;
-  sorular: { id: string; katman: string; metin: string }[];
+  sorular: {
+    id: string;
+    katman: string;
+    metin: string;
+    /** İşletme sahibine söylenecek hâli; rakam istemez. */
+    yumusak?: string;
+    basamak?: number;
+  }[];
 };
 type Olcut = {
   tur: string;
@@ -65,6 +73,22 @@ type Olcut = {
   gosterge?: string;
   fonksiyon?: string;
   en_az?: number;
+  /** Bu güven basamağından önce sorulmaz. */
+  basamak?: number;
+};
+/** Güven basamağı: müşteriyle bağın hangi noktada olduğu. */
+export type Basamak = {
+  no: number;
+  id: string;
+  ad: string;
+  ikon: string;
+  his: string;
+  amac: string;
+  soyle: string[];
+  sorma: string[];
+  gecis: string;
+  akilda: string;
+  soru: string;
 };
 export type Evre = { no: number; ad: string; anlam: string; olcut: Olcut[] };
 export type Bilgi = {
@@ -72,6 +96,7 @@ export type Bilgi = {
   cozumler: Cozum[];
   evreler: Evre[];
   teshis: Fonksiyon[];
+  guven?: Basamak[];
 };
 
 export type Kanit = { kanit: string; tarih: string };
@@ -90,6 +115,8 @@ export type Firma = {
   sektor_adi: string | null;
   baslangic: string;
   hedef_kitle: string | null;
+  ses?: string | null;
+  yasakli_ifadeler?: string[];
   ozel_kurallar: string[];
   izin: Izin;
   nakit_riski: "var" | "yok" | null;
@@ -100,6 +127,7 @@ export type Firma = {
   };
   kanitlar?: Record<string, Kanit>;
   vitrin: { ozet: string | null };
+  guven?: { basamak: number; tarih: string; not: string };
   [alan: string]: unknown;
 };
 export type Olcum = {
@@ -246,7 +274,20 @@ export function firmaAc(
     },
     teshis: { tarih: null, cevaplar: {} },
     vitrin: { ozet: null },
+    guven: { basamak: 1, tarih: v.bugun, not: "" },
   };
+}
+
+/** Müşteriyle bağın yeni basamağı. Geri inmek de olur: güven sarsılabilir. */
+export function guvenYaz(
+  v: Veri,
+  fid: string,
+  no: number,
+  not: string,
+): Firma {
+  const f = firmaBul(v, fid);
+  if (!v.bilgi.guven?.some((b) => b.no === no)) hata("Basamak bulunamadı.");
+  return { ...f, guven: { basamak: no, tarih: v.bugun, not: not.trim() } };
 }
 
 /** Teşhis sorusu, nakit riski veya temel kontrol. Kanıtsız yazılmaz. */
@@ -541,14 +582,32 @@ function olcutTamam(v: Veri, f: Firma, o: Olcut, p: Puan | null): boolean {
   }
 }
 
-export function evreBul(v: Veri, fid: string): Evre & { eksik: string[] } {
+/**
+ * Müşterinin güven basamağı. Kendi firmamızda ve henüz seçilmemişse
+ * yoktur; o zaman hiçbir soru kilitlenmez.
+ */
+export function basamakBul(v: Veri, f: Firma): Basamak | null {
+  if (f.kendi || !f.guven) return null;
+  return v.bilgi.guven?.find((b) => b.no === f.guven!.basamak) ?? null;
+}
+
+/** `sonra`: eksik ama bugünkü güven basamağında henüz sorulmayacaklar. */
+export function evreBul(
+  v: Veri,
+  fid: string,
+): Evre & { eksik: string[]; sonra: string[] } {
   const f = firmaBul(v, fid);
   const p = teshisPuani(v, f);
+  const no = basamakBul(v, f)?.no ?? Infinity;
   for (const e of v.bilgi.evreler) {
-    const eksik = e.olcut
-      .filter((o) => !olcutTamam(v, f, o, p))
-      .map((o) => o.is);
-    if (eksik.length || !e.olcut.length) return { ...e, eksik };
+    const eksik = e.olcut.filter((o) => !olcutTamam(v, f, o, p));
+    if (eksik.length || !e.olcut.length) {
+      return {
+        ...e,
+        eksik: eksik.map((o) => o.is),
+        sonra: eksik.filter((o) => no < (o.basamak ?? 1)).map((o) => o.is),
+      };
+    }
   }
   return hata("Evre listesi eksik.");
 }
@@ -595,7 +654,7 @@ export function bayatlar(v: Veri, fid: string) {
 }
 
 export type Adim = {
-  tur: "kapat" | "eksik" | "bayat" | "oneri" | "teshis";
+  tur: "kapat" | "bag" | "eksik" | "bayat" | "oneri" | "teshis";
   metin: string;
 };
 
@@ -610,8 +669,16 @@ export function siradaki(v: Veri, fid: string): Adim {
       metin: `"${geciken.baslik}" işinin kontrol günü geldi: "${gostergeBul(v, geciken.gosterge).ad}" ölç ve işi kapat.`,
     };
   }
-  const [eksik] = evreBul(v, fid).eksik;
-  if (eksik) return { tur: "eksik", metin: eksik };
+  const { eksik, sonra } = evreBul(v, fid);
+  const acik = eksik.find((e) => !sonra.includes(e));
+  if (acik) return { tur: "eksik", metin: acik };
+  const b0 = sonra.length ? basamakBul(v, firmaBul(v, fid)) : null;
+  if (b0) {
+    return {
+      tur: "bag",
+      metin: `Bağ kur, ${b0.no}. basamak: ${b0.ad}. ${b0.amac}`,
+    };
+  }
   const [b] = bayatlar(v, fid);
   if (b) {
     return {

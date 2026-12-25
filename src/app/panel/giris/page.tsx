@@ -23,7 +23,7 @@ export default async function GirisSayfasi() {
             </Satir>
           </Form>
         ) : (
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-soluk">
             Panel henüz açılmadı: şifre ayarı girilmemiş.
           </p>
         )}
