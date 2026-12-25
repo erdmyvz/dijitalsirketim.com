@@ -14,9 +14,14 @@ Ana mesaj "İşletmenizin bütün işi tek noktada". Her bölümde bir fikir
 ve bir görsel var. Yazı Inter: SF Pro'nun lisansı web'de izin vermiyor.
 
 Görseller Blender'da bu proje için üretildi, temsilîdir (alt bilgide
-yazıyor). Açılıştaki 21 küre teşhisteki 21 soruyu, Ş'nin altındaki
-nokta her şeyin toplandığı yeri anlatır. Kareler `public/akis`, sabit
-görseller `src/gorsel`. Gerçek işletme fotoğrafı ancak izinle girer.
+yazıyor). Kareler `public/akis`, sabit görseller `src/gorsel`. Gerçek
+işletme fotoğrafı ancak izinle girer.
+
+**Logo harf değil, halka.** Aynı gün yayına giren Ş harfli işaret ve
+giriş beğenilmedi; Erdem üç yön arasından Halka'yı seçti. Yedi parça
+yedi alanı, boşluğu dolduran nokta eksik kalan son parçayı anlatır.
+Açılış sahnesinin son karesi logonun kendisidir: biri değişirse öteki
+de değişir. Üreten dosyalar SSD'de `5 Marka Kimliği/Kaynak`.
 
 **2026-12-16 — Program alt başlıkları uyarlanarak yazıldı, kopyalanmadı.**
 Erdem başlıkları Fatih Çoban'ın anlatımından baz almıştı ve içeriği

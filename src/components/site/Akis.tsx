@@ -4,8 +4,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { AKIS } from "@/data/site";
 
 /**
- * Açılış sahnesi: dağınık 21 küre, sayfa kaydıkça sıraya girip Ş'yi
- * oluşturur; en son altındaki tek nokta yanar.
+ * Açılış sahnesi: dağınık yedi parça, sayfa kaydıkça çembere gelip
+ * sırayla kenetlenir; en son boşluktaki tek nokta yanar.
  *
  * Kareler `public/akis` içinde hazır resim (y: yatay, d: dikey ekran).
  * İlk kare düz HTML resmi olarak gelir; JavaScript çalışmazsa ya da
@@ -186,7 +186,7 @@ export default function Akis({ children }: { children: ReactNode }) {
         >
           {children}
         </div>
-        <div className="absolute inset-x-0 bottom-[11svh] px-6 motion-reduce:hidden">
+        <div className="absolute inset-x-0 bottom-[11svh] px-6 sm:bottom-[8svh] motion-reduce:hidden">
           <div className="relative h-24">
             {AKIS.map((a, i) => (
               <p

@@ -49,13 +49,16 @@ export default async function Image() {
           <div
             style={{
               display: "flex",
+              flexDirection: "column",
               fontSize: 82,
               fontWeight: 700,
               lineHeight: 1.04,
               letterSpacing: "-0.04em",
             }}
           >
-            İşletmenizin bütün işi tek noktada.
+            <div>İşletmenizin</div>
+            <div>bütün işi</div>
+            <div>tek noktada.</div>
           </div>
           <div
             style={{

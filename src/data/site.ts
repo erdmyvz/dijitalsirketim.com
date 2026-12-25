@@ -6,7 +6,7 @@
  * yazılmaz. Bir bölümde bir fikir, bir görsel; açıklama tek cümle.
  */
 
-/** Açılıştaki 21 küre sıraya girerken geçen cümleler (0–1 arası konum). */
+/** Açılıştaki yedi parça birleşirken geçen cümleler (0–1 arası konum). */
 export const AKIS = [
   { metin: "Mesaj bir yerde. Randevu başka yerde.", bas: 0.17, son: 0.36 },
   { metin: "21 soruyla hepsini buluyoruz.", bas: 0.41, son: 0.6 },

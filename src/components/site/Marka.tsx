@@ -1,17 +1,17 @@
 import Link from "next/link";
 
-/** Ş: yol ve altındaki tek nokta. Tek renk, bulunduğu yazının rengi. */
+/** Halka ve onu tamamlayan son nokta. Tek renk, bulunduğu yazının rengi. */
 export function Isaret({ className = "" }: { className?: string }) {
   return (
-    <svg viewBox="12 8 40 52" className={className} aria-hidden="true">
+    <svg viewBox="7.8 7.8 48.4 48.4" className={className} aria-hidden="true">
       <path
-        d="M44.5 13H26a7.4 7.4 0 0 0 0 14.8h12a7.4 7.4 0 0 1 0 14.8H19.5"
+        d="M51.83 29.39A20 20 0 1 1 34.61 12.17"
         fill="none"
         stroke="currentColor"
-        strokeWidth="6.4"
+        strokeWidth="8.4"
         strokeLinecap="round"
       />
-      <circle cx="32" cy="53.4" r="4.6" fill="currentColor" />
+      <circle cx="46.14" cy="17.86" r="5.5" fill="currentColor" />
     </svg>
   );
 }

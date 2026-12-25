@@ -268,7 +268,7 @@ export default function AnaSayfa() {
                 src={heykel}
                 alt=""
                 sizes="100vw"
-                className="-mx-5 mt-4 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none object-cover sm:mx-0 sm:w-full lg:hidden"
+                className="-mx-5 mt-4 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none object-cover [mask-image:linear-gradient(#000_70%,transparent)] sm:mx-0 sm:w-full lg:hidden"
               />
             </div>
             <div>

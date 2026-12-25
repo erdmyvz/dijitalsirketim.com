@@ -102,10 +102,17 @@ teşhis, ölçüm, iş, yayın izni. SSD kayıtları `epcmerkezim`'e taşındı.
 Vercel'deki Supabase değişkenleri de aynı gün duraklatılmış eski
 projeden `epcmerkezim`'e çevrildi; görüşme formu da oraya yazıyor.
 
+### 2026-12-25 · Yeni logo ve giriş: Halka
+
+Ş harfi logodan, girişten, form bölümünden, simgeden ve paylaşım
+kartından çıktı. Açılışta yedi dağınık parça sırayla birleşip halkayı
+oluşturuyor, son nokta boşlukta yanıyor. 1440, 390 px'te ve hareket
+kapalıyken denendi.
+
 ### 2026-12-25 · Gece mavisi, görsel ağırlıklı site
 
 Ana sayfa, referanslar, paylaşım kartı, simge ve yasal sayfalar yeni
-kimliğe geçti. Açılışta kaydırdıkça oynayan 21 küre var
+kimliğe geçti. Açılış kaydırdıkça oynuyor
 (`Akis.tsx`); hareketi azaltan cihazlarda tek kareye düşer. Ön muayene,
 yol karşılaştırma ve kanal haritası bileşenleri kaldırıldı. Gizlilik
 metni formdaki alanlarla eşitlendi. 1440 ve 375 px'te denendi.
