@@ -48,14 +48,7 @@ doğrudan ödeme alınmaz. Tek çağrı görüşme formu.
 
 ## Sıradaki Görev
 
-### 1. Günlük düzeni panele bağlamak
-
-Kapı yayında. SSD'de `python3 araclar/esitle.py bagla` adresi verir,
-Erdem panelde kodu görüp "Kod aynı, bağla" der, ardından
-`esitle.py gonder` bilgi deposunu yollar. O ana kadar Öğren bölümü
-"Harita hazırlanıyor" der.
-
-### 2. Erdem'in yapması gerekenler (kod değil)
+### 1. Erdem'in yapması gerekenler (kod değil)
 
 - **`www` alt alan adını Vercel'e ekle.** Alan adı İsimtescil'den
   alınmış ama nameserver'lar Vercel'de (`ns1/ns2.vercel-dns.com`), bu
@@ -72,14 +65,14 @@ Erdem panelde kodu görüp "Kod aynı, bağla" der, ardından
   anahtarlar, Erdem'in kararıyla sistemler oturduktan sonra topluca
   yenilenecek.
 
-### 3. 05 · 4A Satış Stratejileri — tek eksik başlık
+### 2. 05 · 4A Satış Stratejileri — tek eksik başlık
 
 Altı başlıktan beşinin alt başlıkları hazır. 05 bilerek boş: **dört
 A'nın ne olduğu Erdem'den gelecek.** Tahminle doldurulmaz. Geldiğinde
 `src/data/icerik.ts` içindeki `PROGRAM` dizisine eklenir; sayfadaki
 "N / 6 başlığın içeriği hazır" sayacı kendiliğinden güncellenir.
 
-### 4. Faz 2 — çalışan arka plan
+### 3. Faz 2 — çalışan arka plan
 
 Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 
@@ -94,6 +87,14 @@ Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 ---
 
 ## Tamamlananlar
+
+### 2026-12-30 · Süreç ekranı (`/panel/surec`)
+
+Müşteri yolculuğu tek yolda dört durak: Bul, Saygınlık, İkna, İş. Her
+durakta üç hamle, atlanırsa ne olacağı, söylenecek cümle ve üç olası
+sonuç. Metni bilgisayardaki depodan gelir (`surec`). 1280, 768, 390 ve
+320 px'te denendi. Bilgisayar panele 25 Aralık'ta bağlandı, günlük
+düzen çalışıyor.
 
 ### 2026-12-25 · Panel yenilendi: Öğren, güven basamakları, günlük düzen
 

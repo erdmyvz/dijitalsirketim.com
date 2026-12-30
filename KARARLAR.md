@@ -577,3 +577,13 @@ durur ve Erdem panelde onaylamadan geçerli olmaz.
 **Para en son sorulur.** Kimse ilk görüşmede kazancını söylemek
 istemiyor. Güven yedi basamağa bölündü, para altıncıda ve rakamsız.
 Doğum evresindeki nakit kontrolü bu yüzden sona alındı.
+
+## 2026-12-30 · Süreç panelde: dört durak, sonra iş
+
+Yol tek: Bul, Saygınlık, İkna, İş. Her durakta üç hamle ve üç olası
+sonuç var. Müşteri bulunduktan sonra önce saygınlık gösterilir; ikna
+olmadan işe başlanmaz. Süreç kolaymış gibi anlatılmaz, müşteriye de
+böyle söylenir.
+
+Metin kodda değil, `sd_bilgi` içindeki `surec` satırında. Bu depo
+herkese açık olduğu için görüşme cümleleri buraya yazılmaz.

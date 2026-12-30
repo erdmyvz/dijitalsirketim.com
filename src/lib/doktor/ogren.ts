@@ -59,9 +59,23 @@ export type Istek = { id: string; metin: string; tarih: string };
 /** Hatırlama kutusu: her "bildim" bir kutu ileri, "bilemedim" başa. */
 export type Ogrenme = Record<string, { kutu: number; tarih: string }>;
 
+/** Müşteri yolculuğunun bir durağı: hamleleri ve üç olası sonucu. */
+export type Durak = {
+  id: string;
+  ad: string;
+  ikon: string;
+  amac: string;
+  hamleler: { ad: string; ikon: string; yap: string; atlarsan: string }[];
+  soz: string;
+  cevaplar: Record<"evet" | "belki" | "hayir", { ad: string; yap: string }>;
+  hafta?: { gun: string; is: string }[];
+};
+export type Surec = { baslik: string; alt: string; duraklar: Durak[] };
+
 /** Veritabanındaki `sd_bilgi` satırlarının panele yeni eklenenleri. */
 export type Depo = Bilgi & {
   ogren?: Harita;
+  surec?: Surec;
   kartlar?: BilgiKarti[];
   taslaklar?: Taslak[];
   gunluk?: Gunluk[];

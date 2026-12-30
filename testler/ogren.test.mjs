@@ -22,6 +22,8 @@ const bilgi = {
     konular: { "cozum:cevap": { ikon: "zap", akilda: "Hızlı", soru: "?" } },
   },
 };
+const son = { ad: "Oldu", yap: "Geç" };
+const surec = { baslik: "B", alt: "", duraklar: [{ id: "bul", ad: "Bul", ikon: "x", amac: "", hamleler: [{ ad: "Seç", ikon: "x", yap: "", atlarsan: "" }], soz: "", cevaplar: { evet: son, belki: son, hayir: son } }] };
 const veri = (ek = {}) => {
   const v = { bugun: "2027-01-31", bilgi, firmalar: [], isler: {}, olcumler: {}, dersler: [] };
   v.firmalar.push({ ...k.firmaAc(v, { id: "a", ad: "A", sektor: "x" }), ...ek });
@@ -76,7 +78,7 @@ test("bilinen konu aralık açılarak, bilinmeyen ertesi gün yeniden sorulur", 
 
 test("bozuk bilgi dosyası kabul edilmez, sağlamı edilir", () => {
   const v = veri();
-  const saglam = { ...bilgi, kartlar: [{ id: "k-1", konu: "x", baslik: "B", ozet: "", nasil: [], guc: "orta", neden: "", kaynaklar: [{ ad: "K", url: "https://ornek.test" }], istek: null, tarih: "2027-01-31" }], taslaklar: [], gunluk: [] };
+  const saglam = { ...bilgi, surec, kartlar: [{ id: "k-1", konu: "x", baslik: "B", ozet: "", nasil: [], guc: "orta", neden: "", kaynaklar: [{ ad: "K", url: "https://ornek.test" }], istek: null, tarih: "2027-01-31" }], taslaklar: [], gunluk: [] };
   assert.equal(depoHatasi(saglam, v), null);
   const k1 = saglam.kartlar[0];
   for (const bozuk of [
@@ -87,6 +89,7 @@ test("bozuk bilgi dosyası kabul edilmez, sağlamı edilir", () => {
     { kartlar: [{ ...k1, tarih: "dün" }] }, { kartlar: [{ ...k1, kaynaklar: undefined }] },
     { kartlar: [{ ...k1, kaynaklar: [{ ad: "K", url: "javascript:alert(1)" }] }] },
     { gunluk: [{ tarih: "2027-01-31" }] },
+    { surec: { ...surec, duraklar: [] } }, { surec: { ...surec, duraklar: [{ ...surec.duraklar[0], cevaplar: { evet: son } }] } },
   ]) assert.equal(typeof depoHatasi(bozuk, v), "string", JSON.stringify(bozuk));
   assert.equal(depoHatasi({ kartlar: [{ ...k1, nasil: [1] }] }, v), "Bozuk kayıt: kartlar.0.nasil.0");
 });

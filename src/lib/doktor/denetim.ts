@@ -47,6 +47,7 @@ const sozluk =
   (x) =>
     nesne(x) ? ilk(Object.entries(x).map(([ad, y]) => [ad, b(y)])) : "";
 
+const cevap = kayit({ ad: yazi, yap: yazi });
 const dal = { id: yazi, ad: yazi, ikon: yazi, ozet: yazi };
 
 /** Bilgisayarın yazabildiği satırlar; burada olmayan ad reddedilir. */
@@ -130,6 +131,26 @@ const BICIM: Record<string, Bak> = {
     ),
     olc: dizi(kayit({ ...dal, gostergeler: belki(dizi(yazi)) })),
     konular: sozluk(kayit({ ikon: yazi, akilda: yazi, soru: yazi })),
+  }),
+  surec: kayit({
+    baslik: yazi,
+    alt: yazi,
+    duraklar: dizi(
+      kayit({
+        id: yazi,
+        ad: yazi,
+        ikon: yazi,
+        amac: yazi,
+        hamleler: dizi(
+          kayit({ ad: yazi, ikon: yazi, yap: yazi, atlarsan: yazi }),
+          1,
+        ),
+        soz: yazi,
+        cevaplar: kayit({ evet: cevap, belki: cevap, hayir: cevap }),
+        hafta: belki(dizi(kayit({ gun: yazi, is: yazi }))),
+      }),
+      1,
+    ),
   }),
   kartlar: dizi(
     kayit({
