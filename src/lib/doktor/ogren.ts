@@ -70,7 +70,40 @@ export type Durak = {
   cevaplar: Record<"evet" | "belki" | "hayir", { ad: string; yap: string }>;
   hafta?: { gun: string; is: string }[];
 };
-export type Surec = { baslik: string; alt: string; duraklar: Durak[] };
+/**
+ * Zihin haritasında bir durum. `hedef` sayıysa gidilecek dalın numarası,
+ * yazıysa `sonlar` içinden bir son, "don" (kaldığın yer) ya da "kok"tur.
+ */
+export type SurecDurumu = {
+  ad: string;
+  ana?: boolean;
+  not?: string;
+  yap: string[];
+  soz?: string;
+  git: { hedef: number | string; not?: string }[];
+  dayanak: "sozlesme" | "sistem" | "oneri";
+  belge?: string;
+};
+type SurecOzeti = { baslik: string; alt: string; maddeler: string[] };
+export type SurecHaritasi = {
+  baslik: string;
+  alt: string;
+  kok: { ad: string; alt: string };
+  dallar: { ad: string; alt: string; durumlar: SurecDurumu[] }[];
+  sonlar: { id: string; ad: string; alt: string }[];
+  ozet: {
+    yol: SurecOzeti & { son: string };
+    geri: SurecOzeti;
+    son: { baslik: string; alt: string };
+  };
+  not: string;
+};
+export type Surec = {
+  baslik: string;
+  alt: string;
+  duraklar: Durak[];
+  harita?: SurecHaritasi;
+};
 
 /** Veritabanındaki `sd_bilgi` satırlarının panele yeni eklenenleri. */
 export type Depo = Bilgi & {

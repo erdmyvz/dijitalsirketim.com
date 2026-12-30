@@ -42,7 +42,7 @@ export default async function PanelDuzeni({ children }: LayoutProps<"/panel">) {
           )}
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 space-y-5 px-5 py-8">
+      <main className="mx-auto w-full max-w-5xl flex-1 space-y-5 px-5 py-8 has-data-genis:max-w-7xl">
         {children}
       </main>
     </div>

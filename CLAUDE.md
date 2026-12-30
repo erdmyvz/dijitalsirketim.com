@@ -60,7 +60,8 @@ Güncel görev listesi: [TASKS.md](TASKS.md) · Verilmiş kararlar: [KARARLAR.md
 | `/api/gorusme` | Görüşme formunu Supabase `gorusme_talepleri` tablosuna yazar |
 | `/referanslar` | Yapılan çalışmalar; durum ve rakamlar panelden yayınlanır |
 | `/panel` | Yalnız Erdem'in girdiği yönetim paneli |
-| `/panel/surec` | Müşteri yolculuğu: dört durak; metni veritabanından gelir |
+| `/panel/surec` | Anlaşmadan sonra: zihin haritası, 9 dal 45 durum; metni veritabanından gelir |
+| `/panel/surec/once` | Anlaşmadan önce: dört durak; metni veritabanından gelir |
 | `/panel/ogren` | Erdem'in kendini eğittiği harita; metni veritabanından gelir |
 | `/api/sistem` | Günlük çalışmanın dar kapısı; anahtarla açılır, bkz. KARARLAR.md |
 | `/kvkk`, `/gizlilik` | Yasal metinler |

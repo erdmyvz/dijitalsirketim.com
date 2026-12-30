@@ -1,4 +1,4 @@
-import { agac, type Depo } from "./ogren.ts";
+import { agac, type Depo, type SurecHaritasi } from "./ogren.ts";
 import { siradaki, type Veri } from "./kurallar.ts";
 
 /**
@@ -48,6 +48,60 @@ const sozluk =
     nesne(x) ? ilk(Object.entries(x).map(([ad, y]) => [ad, b(y)])) : "";
 
 const cevap = kayit({ ad: yazi, yap: yazi });
+const ozet = { baslik: yazi, alt: yazi, maddeler: dizi(yazi) };
+const surecHaritasi = kayit({
+  baslik: yazi,
+  alt: yazi,
+  kok: kayit({ ad: yazi, alt: yazi }),
+  dallar: dizi(
+    kayit({
+      ad: yazi,
+      alt: yazi,
+      durumlar: dizi(
+        kayit({
+          ad: yazi,
+          not: belki(yazi),
+          yap: dizi(yazi),
+          soz: belki(yazi),
+          git: dizi(
+            kayit({
+              hedef: (x) => (typeof x === "number" ? sayi(x) : yazi(x)),
+              not: belki(yazi),
+            }),
+            1,
+          ),
+          dayanak: (x) =>
+            x === "sozlesme" || x === "sistem" || x === "oneri" ? null : "",
+          belge: belki(yazi),
+        }),
+        1,
+      ),
+    }),
+    1,
+  ),
+  sonlar: dizi(kayit({ id: yazi, ad: yazi, alt: yazi }), 1),
+  ozet: kayit({
+    yol: kayit({ ...ozet, son: yazi }),
+    geri: kayit(ozet),
+    son: kayit({ baslik: yazi, alt: yazi }),
+  }),
+  not: yazi,
+});
+
+/** Haritada her yol var olan bir dala ya da sona çıkmalı. */
+function yollariSina({ dallar, sonlar }: SurecHaritasi) {
+  const yerler = new Set<number | string>([
+    "don",
+    "kok",
+    ...dallar.map((_, i) => i + 1),
+    ...sonlar.map((x) => x.id),
+  ]);
+  for (const d of dallar)
+    for (const { ad, git } of d.durumlar)
+      for (const { hedef } of git)
+        if (!yerler.has(hedef))
+          throw new Error(`"${ad}" ${hedef} yoluna gidiyor`);
+}
 const dal = { id: yazi, ad: yazi, ikon: yazi, ozet: yazi };
 
 /** Bilgisayarın yazabildiği satırlar; burada olmayan ad reddedilir. */
@@ -151,6 +205,7 @@ const BICIM: Record<string, Bak> = {
       }),
       1,
     ),
+    harita: belki(surecHaritasi),
   }),
   kartlar: dizi(
     kayit({
@@ -210,6 +265,7 @@ export function depoHatasi(
       bilgi: { ...eldeki.bilgi, ...gelen } as Depo,
     };
     agac(yeni.bilgi);
+    if (yeni.bilgi.surec?.harita) yollariSina(yeni.bilgi.surec.harita);
     for (const f of yeni.firmalar) siradaki(yeni, f.id);
   } catch (e) {
     return `Kayıtlar birbirini tutmuyor: ${e instanceof Error ? e.message : "bilinmeyen neden"}`;

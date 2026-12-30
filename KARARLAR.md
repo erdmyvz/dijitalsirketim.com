@@ -587,3 +587,10 @@ böyle söylenir.
 
 Metin kodda değil, `sd_bilgi` içindeki `surec` satırında. Bu depo
 herkese açık olduğu için görüşme cümleleri buraya yazılmaz.
+
+## 2026-12-30 · Süreç ekranının ana görüntüsü zihin haritası
+
+Erdem haritayı gördüğü biçimiyle istedi: ortada kök, iki yanda dallar.
+Süreç menüsü bu yüzden haritayı açar; müşteri bulma yolu üstteki
+bağlantıdadır. Harita şifreli bölümde durur, çünkü içinde müşteriye ne
+söyleneceği yazar. Bir yol var olmayan dala çıkarsa kayıt reddedilir.

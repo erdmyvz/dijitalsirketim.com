@@ -88,6 +88,13 @@ Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 
 ## Tamamlananlar
 
+### 2026-12-30 · Zihin haritası panelde (`/panel/surec`)
+
+Ortada "Anlaştık", çevresinde 9 dal ve 45 durum; duruma dokununca ne
+yapılacağı ve yolun nereye gittiği açılıyor. Dar ekranda aynı ağaç
+aşağı iniyor. Dört duraklı yol `/panel/surec/once` adresine taşındı.
+1440 px'ten 320 px'e yedi genişlikte bütün durumlar açılarak denendi.
+
 ### 2026-12-30 · Süreç ekranı (`/panel/surec`)
 
 Müşteri yolculuğu tek yolda dört durak: Bul, Saygınlık, İkna, İş. Her

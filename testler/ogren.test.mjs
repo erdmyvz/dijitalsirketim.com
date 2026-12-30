@@ -24,6 +24,8 @@ const bilgi = {
 };
 const son = { ad: "Oldu", yap: "Geç" };
 const surec = { baslik: "B", alt: "", duraklar: [{ id: "bul", ad: "Bul", ikon: "x", amac: "", hamleler: [{ ad: "Seç", ikon: "x", yap: "", atlarsan: "" }], soz: "", cevaplar: { evet: son, belki: son, hayir: son } }] };
+const durum = { ad: "Geldi", yap: ["Bak"], git: [{ hedef: 1 }, { hedef: "bitti" }, { hedef: "don" }], dayanak: "sistem" };
+const harita = (git = durum.git) => ({ ...surec, harita: { baslik: "B", alt: "", kok: { ad: "K", alt: "" }, dallar: [{ ad: "D", alt: "", durumlar: [{ ...durum, git }] }], sonlar: [{ id: "bitti", ad: "Bitti", alt: "" }], ozet: { yol: { baslik: "", alt: "", maddeler: [], son: "bitti" }, geri: { baslik: "", alt: "", maddeler: [] }, son: { baslik: "", alt: "" } }, not: "" } });
 const veri = (ek = {}) => {
   const v = { bugun: "2027-01-31", bilgi, firmalar: [], isler: {}, olcumler: {}, dersler: [] };
   v.firmalar.push({ ...k.firmaAc(v, { id: "a", ad: "A", sektor: "x" }), ...ek });
@@ -80,6 +82,7 @@ test("bozuk bilgi dosyası kabul edilmez, sağlamı edilir", () => {
   const v = veri();
   const saglam = { ...bilgi, surec, kartlar: [{ id: "k-1", konu: "x", baslik: "B", ozet: "", nasil: [], guc: "orta", neden: "", kaynaklar: [{ ad: "K", url: "https://ornek.test" }], istek: null, tarih: "2027-01-31" }], taslaklar: [], gunluk: [] };
   assert.equal(depoHatasi(saglam, v), null);
+  assert.equal(depoHatasi({ surec: harita() }, v), null);
   const k1 = saglam.kartlar[0];
   for (const bozuk of [
     null, [], {},
@@ -90,6 +93,7 @@ test("bozuk bilgi dosyası kabul edilmez, sağlamı edilir", () => {
     { kartlar: [{ ...k1, kaynaklar: [{ ad: "K", url: "javascript:alert(1)" }] }] },
     { gunluk: [{ tarih: "2027-01-31" }] },
     { surec: { ...surec, duraklar: [] } }, { surec: { ...surec, duraklar: [{ ...surec.duraklar[0], cevaplar: { evet: son } }] } },
+    { surec: harita([]) }, { surec: harita([{ hedef: 2 }]) }, { surec: harita([{ hedef: "yok" }]) },
   ]) assert.equal(typeof depoHatasi(bozuk, v), "string", JSON.stringify(bozuk));
   assert.equal(depoHatasi({ kartlar: [{ ...k1, nasil: [1] }] }, v), "Bozuk kayıt: kartlar.0.nasil.0");
 });
