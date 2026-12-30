@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import Zihin from "@/components/panel/Zihin";
+import Zihin from "@/components/Zihin";
 import { veriOku } from "@/lib/doktor/depo";
 import { oturumZorunlu } from "@/lib/doktor/oturum";
 

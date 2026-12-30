@@ -88,6 +88,13 @@ Sırayla, Meta'ya bağımlı olmayandan başlayarak:
 
 ## Tamamlananlar
 
+### 2026-12-30 · Müşteri için yol haritası (`/yol-haritasi`)
+
+Panel haritasının herkese açık, sade hali: 6 dal, 15 durum. Her durumda
+"Biz" ve "Siz" ne yapıyor, sonra nereye geçiliyor. Üst menüde, alt
+bilgide ve ana sayfadaki dört adımın altında bağlantısı var. 1440
+px'ten 320 px'e yedi genişlikte bütün durumlar açılarak denendi.
+
 ### 2026-12-30 · Zihin haritası panelde (`/panel/surec`)
 
 Ortada "Anlaştık", çevresinde 9 dal ve 45 durum; duruma dokununca ne

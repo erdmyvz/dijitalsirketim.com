@@ -4,6 +4,7 @@ import Marka from "./Marka";
 const BAGLANTILAR = [
   { href: "/#alanlar", etiket: "Yedi alan" },
   { href: "/#nasil", etiket: "Nasıl çalışıyoruz" },
+  { href: "/yol-haritasi", etiket: "Yol haritası" },
   { href: "/referanslar", etiket: "Yapılan iş" },
   { href: "/#sorular", etiket: "Sorular" },
 ];

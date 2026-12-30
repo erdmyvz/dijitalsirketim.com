@@ -594,3 +594,11 @@ Erdem haritayı gördüğü biçimiyle istedi: ortada kök, iki yanda dallar.
 Süreç menüsü bu yüzden haritayı açar; müşteri bulma yolu üstteki
 bağlantıdadır. Harita şifreli bölümde durur, çünkü içinde müşteriye ne
 söyleneceği yazar. Bir yol var olmayan dala çıkarsa kayıt reddedilir.
+
+## 2026-12-30 · Müşteri haritası ayrı metinle yayında
+
+İki harita aynı bileşeni (`components/Zihin.tsx`) kullanır, metinleri
+ayrıdır. Müşterininki `src/data/site.ts` içindeki `YOL`; iç not ve
+görüşme cümlesi taşımaz (`testler/yol.test.mjs` denetler). Sözleşme
+taslağında köşeli parantezle duran süreler yazılmadı. Sözleşme
+imzalanabilir hale gelince bu sayfa maddelerle yeniden karşılaştırılır.

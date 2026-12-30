@@ -220,6 +220,28 @@
   font-size: 12px;
   font-weight: 600;
 }
+.kim > div {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.kim dt {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--color-gece);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.kim div + div dt {
+  background: var(--color-gumus);
+  color: var(--color-gece-acik);
+}
 .soz {
   margin-top: 14px;
   padding: 12px 14px;
@@ -356,6 +378,47 @@
   .say,
   .yalnizDar {
     display: none;
+  }
+}
+
+/* Az durumlu haritada yer var: yazılar ve aralıklar büyür. */
+@media (min-width: 1240px) {
+  .ferah {
+    min-height: 460px;
+  }
+  .ferah .yan {
+    gap: 40px;
+  }
+  .ferah .dal {
+    grid-template-columns: 152px minmax(0, 1fr);
+  }
+  .ferah .sol .dal {
+    grid-template-columns: minmax(0, 1fr) 152px;
+  }
+  .ferah .dalBasi b {
+    font-size: 19px;
+  }
+  .ferah .dalBasi small {
+    font-size: 14px;
+  }
+  .ferah .no {
+    width: 40px;
+    height: 40px;
+    font-size: 17px;
+  }
+  .ferah .durum {
+    min-height: 38px;
+    font-size: 16px;
+  }
+  .ferah .top {
+    width: 256px;
+    height: 256px;
+  }
+  .ferah .top b {
+    font-size: 34px;
+  }
+  .ferah .top span {
+    font-size: 15px;
   }
 }
 

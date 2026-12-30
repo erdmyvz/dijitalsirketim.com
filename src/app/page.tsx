@@ -156,6 +156,14 @@ export default function AnaSayfa() {
           <h2 className="sr-only">Nasıl çalışıyoruz</h2>
           <div className={KAP}>
             <Adimlar />
+            <p className="pb-10 pt-4 text-center lg:pb-32 lg:pt-0">
+              <Link
+                href="/yol-haritasi"
+                className="inline-flex min-h-13 items-center rounded-full bg-gece px-7 text-[17px] font-medium text-white transition-colors hover:bg-gece-acik"
+              >
+                Bütün yolu haritada gör
+              </Link>
+            </p>
           </div>
         </section>
 

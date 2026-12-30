@@ -1,3 +1,5 @@
+import type { ZihinHaritasi } from "@/components/Zihin";
+
 /**
  * Müşterinin gördüğü sitenin bütün metni. Kod bilmeden düzenlenebilsin
  * diye tek dosyada; bileşenler buradan okur.
@@ -43,6 +45,150 @@ export const ADIMLAR = [
     is: "Aynı sayıya kontrol gününde yeniden bakıyoruz. Yaradı mı, yaramadı mı, yazıyoruz.",
   },
 ];
+
+/**
+ * Yol haritası sayfası: anlaşmadan sonra müşterinin yaşayacakları.
+ * `biz` ve `siz` kimin ne yaptığını söyler; `hedef` sayıysa dalın
+ * numarası, yazıysa `sonlar` içinden bir sondur.
+ *
+ * Panelde iç kullanım için ayrı bir harita var; oradaki görüşme
+ * cümleleri buraya yazılmaz. Sözleşmede kesinleşmemiş süre verilmez.
+ */
+export const YOL: ZihinHaritasi = {
+  kok: { ad: "Başlıyoruz", alt: "Teklif formu imzalandı" },
+  dallar: [
+    {
+      ad: "Hazırlık",
+      alt: "Hesaplar ve kayıtlar",
+      durumlar: [
+        {
+          ad: "Erişimi açtınız",
+          biz: "Hesaplarınıza yetkili kullanıcı olarak ekleniyoruz. Şifrenizi istemiyoruz.",
+          siz: "İşletmenizden bir sorumlu kişi belirliyorsunuz.",
+          git: [{ hedef: 2 }],
+        },
+        {
+          ad: "Kaydınız yok",
+          biz: "Neyi sayacağınızı yazıp veriyoruz. Başlangıç sayısı o haftadan çıkıyor.",
+          siz: "Bir hafta boyunca gelen kişiyi sayıyorsunuz.",
+          git: [{ hedef: 2 }],
+        },
+      ],
+    },
+    {
+      ad: "Teşhis",
+      alt: "21 soru",
+      durumlar: [
+        {
+          ad: "Zayıf alan bulundu",
+          biz: "Yedi alana da bakıp işleri önem sırasına koyuyoruz.",
+          siz: "Soruları bugünkü sayılarınızla cevaplıyorsunuz.",
+          git: [{ hedef: 3 }],
+        },
+        {
+          ad: "Konu uzmanlık istiyor",
+          not: "Vergi, hukuk ya da sağlık.",
+          biz: "Sizi ilgili uzmana yönlendiriyor, kalan işlere devam ediyoruz.",
+          git: [{ hedef: 3 }],
+        },
+      ],
+    },
+    {
+      ad: "Karar",
+      alt: "Son söz sizin",
+      durumlar: [
+        {
+          ad: "Devam dediniz",
+          biz: "İşleri, tarihleri ve başlangıç sayılarını sözleşmeye yazıyoruz.",
+          siz: "Okuyup imzalıyorsunuz. Uygulama imzadan sonra başlıyor.",
+          git: [{ hedef: 4 }],
+        },
+        {
+          ad: "Düşünmek istediniz",
+          biz: "Aklınıza takılanı cevaplıyoruz.",
+          siz: "Yeniden konuşacağımız günü seçiyorsunuz.",
+          git: [{ hedef: 3, not: "Seçtiğiniz gün" }],
+        },
+        {
+          ad: "Şimdi değil dediniz",
+          biz: "Teşhis sonucunu size bırakıyoruz.",
+          git: [{ hedef: "teshis" }],
+        },
+      ],
+    },
+    {
+      ad: "Uygulama",
+      alt: "İşler sırayla",
+      durumlar: [
+        {
+          ad: "Taslağı onayladınız",
+          biz: "Yayına alıyor, kontrol gününü takvime yazıyoruz.",
+          git: [{ hedef: 5 }],
+        },
+        {
+          ad: "Düzeltme istediniz",
+          biz: "Düzeltip yeniden onayınıza sunuyoruz. Düzeltme hakkınız sözleşmede yazılı.",
+          siz: "Neyin değişeceğini söylüyorsunuz.",
+          git: [{ hedef: 4, not: "Yeni taslakla" }],
+        },
+        {
+          ad: "Harcama gerekti",
+          biz: "Tutarı önce size yazıyoruz. Onayınız olmadan harcama yapmıyoruz.",
+          siz: "Üst sınırı onaylıyor, ödemeyi kendi kartınızla yapıyorsunuz.",
+          git: [{ hedef: 4, not: "Onayınızla" }],
+        },
+      ],
+    },
+    {
+      ad: "Ölçüm",
+      alt: "Kontrol günü",
+      durumlar: [
+        {
+          ad: "İşe yaradı",
+          biz: "Yapılanı yazılı düzene çevirip size teslim ediyoruz.",
+          git: [
+            { hedef: 6, not: "Uygulama dönemi bittiyse" },
+            { hedef: 4, not: "Bitmediyse sıradaki iş" },
+          ],
+        },
+        {
+          ad: "İşe yaramadı",
+          biz: "Rapora açıkça “yaramadı” yazıyoruz. Aynı sorunun sıradaki çözümüne geçiyoruz.",
+          git: [{ hedef: 4, not: "Başka bir çözümle" }],
+        },
+      ],
+    },
+    {
+      ad: "Devam",
+      alt: "Seçim sizin",
+      durumlar: [
+        {
+          ad: "Devam etmek istediniz",
+          biz: "Sonucu her ay başlangıç sayınızla karşılaştırıyoruz. Raporda yaramayan işler de yer alıyor.",
+          git: [{ hedef: "takip" }],
+        },
+        {
+          ad: "İşi devraldınız",
+          biz: "Kurulan düzeni yazılı olarak teslim ediyoruz.",
+          git: [{ hedef: "sizde" }],
+        },
+        {
+          ad: "Ayrılmak istediniz",
+          biz: "Dosyalarınızı teslim ediyoruz.",
+          siz: "Hesap erişimimizi kapatıyorsunuz. Aylık takipte 15 gün önce yazmanız yetiyor.",
+          git: [{ hedef: "kapanis" }],
+        },
+      ],
+    },
+  ],
+  sonlar: [
+    { id: "takip", ad: "Aylık takip", alt: "Her ay rapor ve sıradaki işin planı." },
+    { id: "sizde", ad: "Düzen sizde", alt: "Hesaplar zaten sizin adınıza." },
+    { id: "teshis", ad: "Teşhis sizde kalıyor", alt: "Hazır olduğunuzda kaldığımız yerden konuşuruz." },
+    { id: "kapanis", ad: "Temiz kapanış", alt: "Dosyalar sizde, erişimimiz kapalı." },
+  ],
+  isaretler: { ileri: "Bu dala geçiliyor", geri: "Bu dala dönülüyor", son: "Yolun sonu" },
+};
 
 export const SOZLER = [
   { ad: "Başlangıç sayısı sözleşmede", metin: "Neyi değiştireceğimiz baştan yazılı." },

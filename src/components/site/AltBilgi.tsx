@@ -3,6 +3,7 @@ import { WHATSAPP_NUMARASI } from "@/data/icerik";
 import Marka from "./Marka";
 
 const BAGLANTILAR = [
+  { href: "/yol-haritasi", etiket: "Yol haritası" },
   { href: "/referanslar", etiket: "Yapılan iş" },
   { href: "/sistem", etiket: "Pazarlamacılar için" },
   { href: "/kvkk", etiket: "KVKK" },

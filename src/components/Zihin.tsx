@@ -3,15 +3,30 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { SurecDurumu, SurecHaritasi } from "@/lib/doktor/ogren";
-import { Ikon } from "./ikon";
-import { Ok } from "./parcalar";
+import { Ikon } from "./panel/ikon";
+import { Ok } from "./panel/parcalar";
 import s from "./Zihin.module.css";
 
 /**
  * Zihin haritası: ortada "Anlaştık", çevresinde dallar, her dalda
  * çıkabilecek durumlar. Bir duruma dokununca ne yapılacağı açılır ve
  * yolun gittiği dal işaretlenir.
+ *
+ * İki yerde kullanılır: panelde Erdem için ayrıntılı (`yap`, `soz`,
+ * `ozet`), herkese açık sayfada müşteri için sade (`biz`, `siz`).
  */
+
+type Durum = Omit<SurecDurumu, "yap" | "dayanak"> &
+  Partial<Pick<SurecDurumu, "yap" | "dayanak">> & {
+    biz?: string;
+    siz?: string;
+  };
+export type ZihinHaritasi = Pick<SurecHaritasi, "kok" | "sonlar"> &
+  Partial<Pick<SurecHaritasi, "baslik" | "alt" | "ozet" | "not">> & {
+    dallar: { ad: string; alt: string; durumlar: Durum[] }[];
+    /** Alttaki işaret açıklamaları. */
+    isaretler?: { ileri: string; geri: string; don?: string; son: string };
+  };
 
 type Suzgec = "" | "yol" | "geri" | "son";
 type Yer = [dal: number, durum: number];
@@ -23,6 +38,12 @@ const SUZGEC: [Suzgec, string][] = [
   ["geri", "Geri dönüşler"],
   ["son", "Sonlar"],
 ];
+const ISARETLER: NonNullable<ZihinHaritasi["isaretler"]> = {
+  ileri: "İleri: o dala geç",
+  geri: "Geri: o dala dön",
+  don: "Kaldığın yerden devam",
+  son: "Yolun sonu",
+};
 const DAYANAK: Record<SurecDurumu["dayanak"], string> = {
   sozlesme: "Sözleşme taslağında yazıyor",
   sistem: "Sistemin kuralı",
@@ -36,10 +57,10 @@ const sinif = (...a: (string | false | undefined)[]) =>
 const sonMu = (h: Hedef) => typeof h === "string" && h !== "don" && h !== "kok";
 
 /** Bu durum, açık olan süzgeçte yanıyor mu? */
-function yaniyor(h: SurecHaritasi, suz: Suzgec, i: number, j: number) {
+function yaniyor(h: ZihinHaritasi, suz: Suzgec, i: number, j: number) {
   const d = h.dallar[i].durumlar[j];
   const hedefler = d.git.map((g) => g.hedef);
-  if (suz === "yol") return !!d.ana && i < h.ozet.yol.maddeler.length;
+  if (suz === "yol") return !!d.ana && i < h.ozet!.yol.maddeler.length;
   if (suz === "geri") {
     return (
       !d.ana &&
@@ -170,7 +191,7 @@ function Detay({
   dalaGit,
   kapat,
 }: {
-  h: SurecHaritasi;
+  h: ZihinHaritasi;
   yer: Yer;
   dalaGit: (dal: number) => void;
   kapat: () => void;
@@ -181,7 +202,21 @@ function Detay({
       <p className={s.nerede}>{h.dallar[i].ad}</p>
       <h2>{d.ad}</h2>
       {d.not && <p className={s.ne}>{d.not}</p>}
-      <Sirali maddeler={d.yap} />
+      {d.yap && <Sirali maddeler={d.yap} />}
+      <dl className={s.kim}>
+        {[
+          ["Biz", d.biz],
+          ["Siz", d.siz],
+        ].map(
+          ([kim, is]) =>
+            is && (
+              <div key={kim}>
+                <dt>{kim}</dt>
+                <dd>{is}</dd>
+              </div>
+            ),
+        )}
+      </dl>
       {d.soz && (
         <p className={s.soz}>
           <small>Şöyle söyle</small>
@@ -216,10 +251,12 @@ function Detay({
           );
         })}
       </div>
-      <p className={s.dayanak}>
-        {DAYANAK[d.dayanak]}
-        {d.belge && `. Belge: ${d.belge}`}
-      </p>
+      {d.dayanak && (
+        <p className={s.dayanak}>
+          {DAYANAK[d.dayanak]}
+          {d.belge && `. Belge: ${d.belge}`}
+        </p>
+      )}
       <button
         type="button"
         className={s.kapat}
@@ -234,13 +271,14 @@ function Detay({
   );
 }
 
-function Ozet({ h, suz }: { h: SurecHaritasi; suz: Exclude<Suzgec, ""> }) {
-  const o = h.ozet[suz];
+function Ozet({ h, suz }: { h: ZihinHaritasi; suz: Exclude<Suzgec, ""> }) {
+  const ozet = h.ozet!;
+  const o = ozet[suz];
   const sonlar =
     suz === "son"
       ? h.sonlar
       : suz === "yol"
-        ? h.sonlar.filter((x) => x.id === h.ozet.yol.son)
+        ? h.sonlar.filter((x) => x.id === ozet.yol.son)
         : [];
   return (
     <>
@@ -278,7 +316,7 @@ function Ozet({ h, suz }: { h: SurecHaritasi; suz: Exclude<Suzgec, ""> }) {
   );
 }
 
-export default function Zihin({ harita: h }: { harita: SurecHaritasi }) {
+export default function Zihin({ harita: h }: { harita: ZihinHaritasi }) {
   const [secili, setSecili] = useState<Yer | null>(null);
   const [suz, setSuz] = useState<Suzgec>("");
   const [acik, setAcik] = useState<number[]>([0]);
@@ -400,39 +438,42 @@ export default function Zihin({ harita: h }: { harita: SurecHaritasi }) {
   };
   const sira = h.dallar.map((_, i) => i);
   const yarim = sagdaki(h.dallar.length);
+  const isaretler = h.isaretler ?? ISARETLER;
 
   return (
     <div data-genis="">
-      <div className="mx-auto flex max-w-190 flex-wrap items-end justify-between gap-x-8 gap-y-4 min-[1120px]:max-w-none">
-        <div>
-          <h1 className="text-3xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-[40px]">
-            {h.baslik}
-          </h1>
-          <p className="mt-2 text-soluk">{h.alt}</p>
+      {h.ozet && (
+        <div className="mx-auto flex max-w-190 flex-wrap items-end justify-between gap-x-8 gap-y-4 min-[1120px]:max-w-none">
+          <div>
+            <h1 className="text-3xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-[40px]">
+              {h.baslik}
+            </h1>
+            <p className="mt-2 text-soluk">{h.alt}</p>
+          </div>
+          <div
+            role="group"
+            aria-label="Haritada neyi göstereyim"
+            className="grid w-full grid-cols-2 gap-1 rounded-[26px] bg-[#e8e8ed] p-1 sm:flex sm:w-auto"
+          >
+            {SUZGEC.map(([deger, ad]) => (
+              <button
+                key={deger}
+                type="button"
+                aria-pressed={suz === deger}
+                onClick={() => {
+                  setSecili(null);
+                  setSuz(deger);
+                }}
+                className="min-h-11 rounded-full px-2 text-[15px] font-medium text-soluk aria-pressed:bg-gece aria-pressed:text-white sm:px-4"
+              >
+                {ad}
+              </button>
+            ))}
+          </div>
         </div>
-        <div
-          role="group"
-          aria-label="Haritada neyi göstereyim"
-          className="grid w-full grid-cols-2 gap-1 rounded-[26px] bg-[#e8e8ed] p-1 sm:flex sm:w-auto"
-        >
-          {SUZGEC.map(([deger, ad]) => (
-            <button
-              key={deger}
-              type="button"
-              aria-pressed={suz === deger}
-              onClick={() => {
-                setSecili(null);
-                setSuz(deger);
-              }}
-              className="min-h-11 rounded-full px-2 text-[15px] font-medium text-soluk aria-pressed:bg-gece aria-pressed:text-white sm:px-4"
-            >
-              {ad}
-            </button>
-          ))}
-        </div>
-      </div>
+      )}
 
-      <div ref={kutu} className={sinif(s.harita, "mt-6")}>
+      <div ref={kutu} className={sinif(s.harita, "mt-6", !h.ozet && s.ferah)}>
         <svg className={s.cizgi} aria-hidden="true">
           <defs>
             <marker
@@ -476,18 +517,21 @@ export default function Zihin({ harita: h }: { harita: SurecHaritasi }) {
       <footer className="mx-auto mt-6 flex max-w-190 flex-wrap gap-x-7 gap-y-2.5 border-t border-hat pt-4 text-sm text-soluk min-[1120px]:max-w-none">
         {(
           [
-            [0, 4, "İleri: o dala geç"],
-            [4, 4, "Geri: o dala dön"],
-            [0, "don", "Kaldığın yerden devam"],
-            [0, h.sonlar[0].id, "Yolun sonu"],
+            [0, 4, isaretler.ileri],
+            [4, 4, isaretler.geri],
+            [0, "don", isaretler.don],
+            [0, h.sonlar[0].id, isaretler.son],
           ] as const
-        ).map(([dal, hedef, ad]) => (
-          <span key={ad} className="inline-flex items-center gap-2">
-            <Uc dal={dal} hedef={hedef} />
-            {ad}
-          </span>
-        ))}
-        <p className="max-w-[70ch] basis-full">{h.not}</p>
+        ).map(
+          ([dal, hedef, ad]) =>
+            ad && (
+              <span key={ad} className="inline-flex items-center gap-2">
+                <Uc dal={dal} hedef={hedef} />
+                {ad}
+              </span>
+            ),
+        )}
+        {h.not && <p className="max-w-[70ch] basis-full">{h.not}</p>}
       </footer>
     </div>
   );
